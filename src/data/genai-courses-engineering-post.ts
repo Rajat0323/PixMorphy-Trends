@@ -6,7 +6,7 @@ export const genaiCoursesEngineeringPost: Post = {
   excerpt: "Learn the foundations, build a small retrieval app, test its limits, and turn the work into a portfolio project. Choose free learning resources by what they teach—not by certificate promises.",
   category: "Career",
   publishedAt: "2026-08-02",
-  updatedAt: "2026-10-18",
+  updatedAt: "2026-12-28",
   readTime: "9 min read",
   author: "PixMorphy Editorial Team",
   layoutVariant: "course",

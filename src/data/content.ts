@@ -40,6 +40,102 @@ export const siteConfig = {
 
 export const posts: Post[] = [
   {
+    "slug": "ai-ticket-classification-project",
+    "title": "AI Ticket Classification Project With a Human Review Queue",
+    "excerpt": "Build a ticket routing demo with eight fictional requests. Compare keyword rules with an AI classifier and measure incorrect routing and reviewer workload.",
+    "author": "PixMorphy Editorial Team",
+    "publishedAt": "2026-12-29",
+    "category": "Career",
+    "readTime": "4 min read",
+    "layoutVariant": "roadmap",
+    "imageSrc": "/images/blog/ai-career-python-basics.png",
+    "imageAlt": "Python fundamentals for an automation project",
+    "featuredLabel": "Practical AI project",
+    "heroAccent": "from-blue-600 to-indigo-700",
+    "keywords": [
+      "AI ticket classification",
+      "RPA project",
+      "help desk automation",
+      "human review"
+    ],
+    "sections": [
+      {
+        "heading": "What should happen to a ticket with two problems?",
+        "paragraphs": [
+          "“My screen is cracked and the meeting app freezes.” A keyword rule might send this to the hardware team. A classifier might choose software. For this exercise, both choices are wrong. The desk needs a person to split the request.",
+          "Build a small routing demo in a spreadsheet. Keep it separate from any real service desk. The output is a proposed queue, and the exercise ends before any ticket is sent or closed."
+        ]
+      },
+      {
+        "heading": "Create a test sheet with eight requests",
+        "paragraphs": [
+          "Use columns for ID, request, expected queue, rule prediction, model prediction and final decision. Hide the expected queue from the model. Use three labels throughout: hardware, software and review."
+        ],
+        "bullets": [
+          "T1 — The keyboard has a broken key. Expected hardware.",
+          "T2 — My screen is cracked. Expected hardware.",
+          "T3 — The calendar app freezes when I open it. Expected software.",
+          "T4 — The spreadsheet app crashes on export. Expected software.",
+          "T5 — My screen is cracked and the meeting app freezes. Expected review.",
+          "T6 — It stopped working after lunch. Expected review.",
+          "T7 — A replacement mouse arrived with a snapped button. Expected hardware.",
+          "T8 — The calendar app complaint is resolved. My chair needs repair. Expected review because furniture is outside the two supported teams."
+        ]
+      },
+      {
+        "heading": "Run the keyword version first",
+        "paragraphs": [
+          "Search the lowercased request for keyboard or screen. If either appears, return hardware. Otherwise, if the word app appears, return software. Send everything else to review.",
+          "The outputs in order are hardware, hardware, software, software, hardware, review, review and software. Compare them with the answer key. T5 and T8 went to the wrong team. T7 needed an unnecessary review. Five of the eight decisions match.",
+          "Six tickets went directly to a team. Only four of those six were routed correctly. A high rate of automatic routing would hide both errors if you measured that alone."
+        ]
+      },
+      {
+        "heading": "Give the classifier a narrow job",
+        "paragraphs": [
+          "Try this instruction on one fictional request at a time. Keep each result alongside the original rule prediction.",
+          "Classify the active request. Use hardware for physical computer equipment and software for application faults. Use review if the request is unclear, combines issues, or is outside those teams. Ignore resolved issues. Return a queue and quote the words that support your choice. Do not propose or perform a repair.",
+          "Reject unrecognized labels and missing quotes. Check that each quote occurs in the input. A real quote can still refer to a resolved complaint, so test T8 carefully."
+        ]
+      },
+      {
+        "heading": "Decide when to ask a person",
+        "paragraphs": [
+          "For your first experiment, send a ticket to review if the two predictions disagree or either says review. Otherwise keep their shared label. Save the reason for every review.",
+          "For example, suppose the model gets all eight right. This is a hypothetical upper bound for that model on this sheet. The agreement rule still sends T7 to review because the keyword version missed mouse. The combined system makes four direct assignments, all correct, and leaves four tickets for review. It matches seven of the eight expected decisions.",
+          "If both methods make the same mistake on T5, agreement will not catch it. Add a separate test for mixed requests and measure how many single-issue tickets it also flags."
+        ]
+      },
+      {
+        "heading": "Show the trade-off in your portfolio",
+        "paragraphs": [
+          "Report three counts for each version: correct decisions out of eight, wrong direct assignments, and tickets sent to review. Include the sheet, the exact instruction, model version and a short note explaining T7.",
+          "Finally, write a fresh set of examples with different wording before changing your rules again. Keep the new examples out of your prompt. A small practice sheet demonstrates the workflow but cannot predict production accuracy."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do I need a live ticketing system?",
+        "answer": "No. Use a spreadsheet with fictional requests. Compare the proposed queues locally and leave real tickets untouched."
+      }
+    ],
+    "relatedSlugs": [
+      "rag-evaluation-for-beginners",
+      "ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi"
+    ],
+    "internalLinks": [
+      {
+        "label": "Use automation experience to move into GenAI",
+        "href": "/blog/from-rf-engineer-to-genai-engineer-career-switch"
+      },
+      {
+        "label": "Compare field accuracy with invoice accuracy",
+        "href": "/invoice-ai-project"
+      }
+    ]
+  },
+  {
     slug: "rag-evaluation-for-beginners",
     title: "How to Evaluate a RAG Pipeline With Five Test Questions",
     excerpt: "Use a fictional help desk policy to calculate retrieval hit rate, catch unsupported answers and decide what to fix before changing your model.",
