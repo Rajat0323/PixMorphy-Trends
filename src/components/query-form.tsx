@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/data/content";
 import { buildMailtoLink } from "@/lib/query-mailto";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 
 type QueryFormProps = {
   redirectUrl?: string;
@@ -19,7 +19,6 @@ type ApiResponse = {
 };
 
 export function QueryForm({ redirectUrl }: QueryFormProps) {
-  const { tr } = useLocale();
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error" | "mailto">("idle");
 
   const redirect = redirectUrl ?? `${siteConfig.url}/?sent=1#query`;

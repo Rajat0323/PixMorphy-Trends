@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
-  title: "RPA से GenAI तक मेरा सफ़र",
+  title: "My journey from RPA to GenAI",
   description:
-    "PixMorphy — भारतीय छात्रों के लिए करियर, तकनीक और AI पर व्यावहारिक हिंदी मार्गदर्शन।",
+    "Rajat Gupta shares how his experience in robotic process automation shapes the GenAI projects and career advice he writes for students.",
   alternates: {
     canonical: "/about",
   },
@@ -18,16 +18,15 @@ export default function AboutPage() {
         <SectionHeading
           as="h1"
           eyebrow="PixMorphy"
-          title="RPA से GenAI तक मेरा सफ़र"
-          description="मैं रजत गुप्ता हूँ। मैंने RPA डेवलपर के रूप में शुरुआत की और अब GenAI इंजीनियर के रूप में काम करता हूँ।"
+          title="My journey from RPA to GenAI"
+          description="I’m Rajat Gupta. I started as an RPA developer and now work as a GenAI engineer."
         />
         <div className="mt-8 grid gap-5 text-base leading-8 text-[color:var(--text-secondary)]">
-          <p>मैंने इनवॉइस प्रोसेसिंग पर काम किया है। एक ही फ़ाइल में कई बिल हों तो पहले उन्हें अलग करना पड़ता है। उसके बाद एक ज़रूरी सवाल है कि हर रकम सही बिल और सही सप्लायर के साथ जुड़ी है या नहीं।</p>
-          <p>इसी तरह की समस्या से आप भी शुरुआत कर सकते हैं। <Link className="underline" href="/invoice-ai-project">पाँच सैंपल बिल वाले अभ्यास</Link> में आप मॉडल के जवाब को जाँचेंगे और तय करेंगे कि कौन से बिल इंसान को देखने चाहिए। यह सीखने के लिए बनाया गया उदाहरण है। इसमें किसी ग्राहक का डेटा नहीं है।</p>
-          <p>PixMorphy पर मैं अपना अनुभव, अभ्यास और सार्वजनिक स्रोतों पर आधारित वेतन की जानकारी अलग रखता हूँ। किसी एक व्यक्ति की सैलरी पूरे बाज़ार का औसत नहीं होती।</p>
-          <p lang="en">I’m Rajat Gupta, a GenAI engineer with a background in robotic process automation. I write for students and engineers changing careers. Start with the <Link className="underline" href="/blog">career guides</Link> or try the invoice project and bring your results to an interview.</p>
+          <p>When I worked on invoice processing, a single file could contain several bills. Splitting the file was only the first step. I also had to check that each amount belonged to the right invoice and supplier.</p>
+          <p>That problem inspired the <Link className="underline" href="/invoice-ai-project">five-invoice project</Link>. You can test a model against known answers and decide which bills need human review. The examples use fictional data.</p>
+          <p>I write for students and engineers changing careers. I distinguish my own experience from practice exercises and published salary research. One person’s pay is a poor guide to the entire market.</p>
           <p>
-            <Link href="/#query" className="underline">करियर से जुड़े सवाल और जवाब →</Link>
+            <Link href="/#query" className="underline">Career questions and answers →</Link>
           </p>
         </div>
       </div>

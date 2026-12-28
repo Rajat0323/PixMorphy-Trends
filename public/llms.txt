@@ -1,6 +1,6 @@
 # PixMorphy
 
-> Hindi-first career, technology, and AI guides for students and early-career readers.
+> English-language career, technology, and AI guides for students and early-career readers.
 
 Site: https://www.pixmorphy.in
 RSS: https://www.pixmorphy.in/feed.xml

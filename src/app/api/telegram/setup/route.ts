@@ -8,7 +8,7 @@ const setupHints = [
   "Name exactly: TELEGRAM_BOT_TOKEN",
   "Value: BotFather token for @pixmorphy1_bot (no quotes, no spaces)",
   "Environment: Production checkbox ON",
-  "Save ke baad Deployments → Redeploy (required)",
+  "After saving, go to Deployments → Redeploy (required)",
 ];
 
 export async function GET() {
@@ -19,7 +19,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: false,
-        error: "TELEGRAM_BOT_TOKEN server par load nahi hua.",
+        error: "TELEGRAM_BOT_TOKEN is missing on the server.",
         env,
         hints: setupHints,
       },
@@ -31,7 +31,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: false,
-        error: "Token mila lekin Telegram ne reject kiya — naya token BotFather se banayein.",
+        error: "Telegram rejected the token. Generate a new token with BotFather.",
         env,
         telegramError: bot.telegramError,
         hints: setupHints,
@@ -60,7 +60,7 @@ export async function GET() {
     env,
     webhookUrl: webhook.webhookUrl,
     alreadySet: webhook.alreadySet,
-    message: `Webhook ready. Ab @${bot.username} par /start bhejein — Chat ID reply mein aayega.`,
+    message: `Webhook ready. Send /start to @${bot.username} to receive your chat ID.`,
   });
 }
 

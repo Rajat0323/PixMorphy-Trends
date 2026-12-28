@@ -3,12 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { siteConfig } from "@/data/content";
-import { getNavLabel } from "@/lib/i18n/translations";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { getNavLabel, tr } from "@/lib/i18n/translations";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
-  const { locale, tr } = useLocale();
 
   return (
     <div className="lg:hidden">
@@ -34,7 +32,7 @@ export function MobileNav() {
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-4 py-3 text-sm font-medium text-[color:var(--text-secondary)] hover:bg-[color:var(--surface-muted)]"
               >
-                {getNavLabel(locale, item.id)}
+                {getNavLabel(item.id)}
               </Link>
             ))}
           </div>

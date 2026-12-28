@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     const message = String(body.message ?? "").trim();
 
     if (!name || !email || !message) {
-      return NextResponse.json({ error: "सभी फ़ील्ड भरें" }, { status: 400 });
+      return NextResponse.json({ error: "Complete all fields." }, { status: 400 });
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -37,6 +37,6 @@ export async function POST(request: Request) {
     if (mailto) return NextResponse.json({ ok: false, useMailto: true, mailto });
     return NextResponse.json({ error: "Contact form delivery is not configured yet." }, { status: 503 });
   } catch {
-    return NextResponse.json({ error: "सर्वर त्रुटि" }, { status: 500 });
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

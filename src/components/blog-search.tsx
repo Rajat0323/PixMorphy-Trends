@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Post } from "@/data/content";
 import type { CmsPostPreview } from "@/data/types";
 import { getCategoryLabel } from "@/data/bhakti";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 
 type BlogSearchProps = { posts: Post[]; cmsPosts: CmsPostPreview[]; initialQuery?: string };
 type SearchResult = { slug: string; title: string; excerpt: string; category: string; author: string; keywords: string[]; publishedAt?: string | null };
@@ -13,7 +13,6 @@ type SearchResult = { slug: string; title: string; excerpt: string; category: st
 export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchProps) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState("");
-  const { tr, locale } = useLocale();
 
   const searchablePosts = useMemo<SearchResult[]>(() => [
     ...cmsPosts.map((post) => ({ slug: post.slug, title: post.title, excerpt: post.excerpt, category: (post.categories ?? []).join(" · "), author: post.author || "PixMorphy", keywords: post.tags ?? [], publishedAt: post.published_at })),
@@ -44,9 +43,9 @@ export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchPro
           />
         </label>
         {categories.length > 0 ? (
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={locale === "en" ? "Filter articles by category" : "श्रेणी से लेख छाँटें"}>
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={"Filter articles by category"}>
             <button type="button" onClick={() => setCategory("")} aria-pressed={!category} className={`rounded-full px-4 py-2 text-xs font-bold transition ${!category ? "bg-[color:var(--accent)] text-white" : "border border-[color:var(--border)] text-[color:var(--text-secondary)] hover:border-[color:var(--accent)]"}`}>
-              {locale === "en" ? "All guides" : "सभी गाइड"}
+              {"All guides"}
             </button>
             {categories.map((item) => <button type="button" key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full px-4 py-2 text-xs font-bold transition ${category === item ? "bg-[color:var(--accent)] text-white" : "border border-[color:var(--border)] text-[color:var(--text-secondary)] hover:border-[color:var(--accent)]"}`}>{item}</button>)}
           </div>
@@ -68,7 +67,7 @@ export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchPro
                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-[color:var(--text-secondary)]">{post.excerpt}</p>
                 <div className="mt-5 flex items-center justify-between gap-3 text-xs text-[color:var(--text-muted)]">
                   <span>{post.author}</span>
-                  {post.publishedAt ? <time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString(locale === "en" ? "en-IN" : "hi-IN")}</time> : null}
+                  {post.publishedAt ? <time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-IN")}</time> : null}
                 </div>
               </Link>
             </article>
@@ -76,9 +75,9 @@ export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchPro
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-[color:var(--border-strong)] bg-[color:var(--surface)] px-6 py-12 text-center">
-          <h3 className="text-lg font-bold">{locale === "en" ? "No matching guides" : "कोई मेल खाता लेख नहीं"}</h3>
-          <p className="mt-2 text-sm text-[color:var(--text-secondary)]">{locale === "en" ? "Try a different search or clear the category filter." : "दूसरा शब्द खोजें या श्रेणी फ़िल्टर हटाएँ।"}</p>
-          <button type="button" onClick={() => { setQuery(""); setCategory(""); }} className="mt-5 rounded-full bg-[color:var(--accent)] px-5 py-2.5 text-sm font-bold text-white">{locale === "en" ? "Clear filters" : "फ़िल्टर हटाएँ"}</button>
+          <h3 className="text-lg font-bold">{"No matching guides"}</h3>
+          <p className="mt-2 text-sm text-[color:var(--text-secondary)]">{"Try a different search or clear the category filter."}</p>
+          <button type="button" onClick={() => { setQuery(""); setCategory(""); }} className="mt-5 rounded-full bg-[color:var(--accent)] px-5 py-2.5 text-sm font-bold text-white">{"Clear filters"}</button>
         </div>
       )}
     </div>

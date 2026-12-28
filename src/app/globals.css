@@ -159,8 +159,6 @@ button, input, textarea { font: inherit; }
 .home-hero .path-button:hover { background:white; }
 .home-hero .exercise-link { display:inline-block; color:var(--highlight); font-weight:600; font-size:.94rem; padding-top:.5rem; }
 .home-hero a:hover { text-decoration:underline; text-underline-offset:4px; }
-html:lang(hi) .home-hero__eyebrow, html:lang(hi) .eyebrow { letter-spacing:.03em; font-size:.88rem; }
-html:lang(hi) #home-title { letter-spacing:0; line-height:1.36; }
 @media(max-width:480px){.home-hero{padding:1.25rem}.home-hero__aside{padding:1.1rem}#home-title{font-size:2rem}}
 
 #home-title, .home-hero__eyebrow { text-wrap: balance; }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
-  title: "संपादकीय नीति",
+  title: "Editorial policy",
   description:
     "PixMorphy editorial standards — experience-based career content, fact-checking, corrections, and E-E-A-T transparency.",
   alternates: {
@@ -17,7 +17,7 @@ export default function EditorialPolicyPage() {
       <div className="rounded-[32px] border border-[color:var(--border)] bg-white p-6 shadow-[0_18px_42px_rgba(15,23,42,0.06)] sm:p-8">
         <SectionHeading
           as="h1"
-          eyebrow="संपादकीय नीति"
+          eyebrow="Editorial policy"
           title="Experience, Expertise, Authoritativeness, Trust (E-E-A-T)"
       description="How PixMorphy researches, reviews, updates, and publishes practical guidance."
         />
@@ -38,17 +38,16 @@ export default function EditorialPolicyPage() {
             market average or as a promised outcome.
           </p>
           <p>
-            <strong>Trust:</strong> Misleading headlines, fake urgency, ya guaranteed income/job
-            promises avoid kiye jate hain. Sponsored ya affiliate content alag se mark kiya jayega.
+            <strong>Trust:</strong> We avoid misleading headlines, false urgency and promises of jobs or income. We label sponsored content and affiliate links.
           </p>
           <p>
             Articles are manually reviewed before publication. A privacy review checks the article,
             metadata, links, author, code samples, and images for identifying or confidential details.
-            If you spot an error,{" "}
+            If you spot an error, visit our{" "}
             <Link href="/contact" className="text-[color:var(--accent)]">
               contact page
             </Link>{" "}
-            par bhejein for editorial review.
+            to request an editorial review.
           </p>
         </div>
       </div>

@@ -7,23 +7,23 @@ export default function NotFound() {
         404
       </p>
       <h1 className="text-3xl font-semibold text-[color:var(--text-primary)] sm:text-4xl">
-        पृष्ठ नहीं मिला
+        Page not found
       </h1>
       <p className="max-w-xl text-sm leading-8 text-[color:var(--text-secondary)] sm:text-base">
-        यह पता मौजूद नहीं है या स्थान बदल दिया गया है। मुख्य पृष्ठ या लेख संग्रह से आगे बढ़ें।
+        This page may have moved. Try the homepage or browse the career guides.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link
           href="/"
           className="rounded-full bg-[color:var(--accent)] px-5 py-3 text-sm font-semibold text-white"
         >
-          मुख्य पृष्ठ
+          Home
         </Link>
         <Link
           href="/blog"
           className="rounded-full border border-[color:var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[color:var(--text-secondary)]"
         >
-          लेख देखें
+          Browse guides
         </Link>
       </div>
     </main>

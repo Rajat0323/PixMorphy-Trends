@@ -1,7 +1,7 @@
 "use client";
 
 import { getAbsoluteUrl } from "@/lib/seo";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 
 type ShareButtonsProps = {
   title: string;
@@ -9,7 +9,6 @@ type ShareButtonsProps = {
 };
 
 export function ShareButtons({ title, slug }: ShareButtonsProps) {
-  const { tr } = useLocale();
   const shareUrl = getAbsoluteUrl(`/blog/${slug}`);
   const encodedTitle = encodeURIComponent(title);
   const encodedUrl = encodeURIComponent(shareUrl);

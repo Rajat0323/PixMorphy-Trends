@@ -7,7 +7,7 @@ import { CmsPostCard } from "@/components/cms-post-card";
 import { LocalizedBreadcrumbs } from "@/components/localized-breadcrumbs";
 import { PostCard } from "@/components/post-card";
 import { SectionHeading } from "@/components/section-heading";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 
 type BlogIndexUiProps = {
   posts: Post[];
@@ -16,7 +16,6 @@ type BlogIndexUiProps = {
 };
 
 export function BlogIndexUi({ posts, cmsPosts, initialQuery }: BlogIndexUiProps) {
-  const { tr } = useLocale();
 
   return (
     <div className="space-y-8">

@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { siteConfig } from "@/data/content";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 
 export function SiteFooter() {
-  const { tr } = useLocale();
 
   return (
     <footer className="site-footer">

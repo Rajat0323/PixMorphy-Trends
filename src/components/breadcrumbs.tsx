@@ -55,8 +55,8 @@ export function getBlogBreadcrumbs(post: {
   const categorySlug = getCategorySlug(post.category);
 
   return [
-    { label: "मुख्य पृष्ठ", href: "/" },
-    { label: "सभी पाठ", href: "/blog" },
+    { label: "Home", href: "/" },
+    { label: "All guides", href: "/blog" },
     { label: getCategoryLabel(post.category), href: `/category/${categorySlug}` },
     { label: post.title },
   ];

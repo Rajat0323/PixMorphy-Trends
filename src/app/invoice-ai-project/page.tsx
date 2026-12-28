@@ -14,7 +14,7 @@ const samples = [
   ["Bill IN-01 · 2 Jan 2026 · Total ₹350", "IN-01", "2026-01-02", 350],
   ["₹1,200 due · Ref IN-02 · 2026/01/03", "IN-02", "2026-01-03", 1200],
   ["04 Jan 2026 | Invoice IN-03 | Subtotal ₹500 | Tax ₹90 | Total ₹590", "IN-03", "2026-01-04", 590],
-  ["बिल IN-04 · कुल ₹840 · 5 जनवरी 2026", "IN-04", "2026-01-05", 840],
+  ["Invoice IN-04 · Total ₹840 · 5 January 2026", "IN-04", "2026-01-05", 840],
   ["Issue date 6 Jan 2026 · Due 20 Jan 2026 · Bill IN-05 · Total missing", "IN-05", "2026-01-06", null],
 ] as const;
 
@@ -23,7 +23,7 @@ export default function InvoiceProject() {
     <main lang="en" className="mx-auto max-w-3xl px-5 py-12 text-base leading-8">
       <Link href="/" className="eyebrow">← PixMorphy / Portfolio lab</Link>
       <h1 className="headline-font mt-6 text-4xl font-semibold leading-tight sm:text-5xl">{title}</h1>
-      <p lang="hi" className="mt-5">पाँच सैंपल बिलों से तीन चीज़ें निकालें। रकम गायब हो तो मॉडल को अनुमान लगाने से कैसे रोकेंगे?</p>
+      <p className="mt-5">Extract three fields from five sample invoices. How will you keep the model from guessing when a total is missing?</p>
       <p className="mt-4">An invoice can contain two dates and three amounts. A model can produce valid JSON and still pick the wrong number. This exercise tests whether it can tell the difference.</p>
       <h2 className="mt-9 text-2xl font-bold">1. Predict before checking the answers</h2>
       <p className="my-4">Use any text model you already have access to. Paste this prompt and one fictional invoice at a time. Keep the answers hidden. Never paste customer invoices into a public chatbot.</p>

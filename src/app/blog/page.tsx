@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Practical, clearly sourced guides for students and early-career professionals.",
     url: `${siteConfig.url}/blog`,
     type: "website",
-    locale: "hi_IN",
+    locale: "en_IN",
   },
 };
 

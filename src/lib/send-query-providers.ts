@@ -18,7 +18,7 @@ export async function sendTelegramQuery({ name, email, message }: QueryPayload) 
     "💬 Message:",
     message,
     "",
-    "↩️ User se contact karne ke liye upar wale email par reply karein.",
+    "↩️ Reply to the email address above to contact the reader.",
   ].join("\n");
 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -52,7 +52,7 @@ export async function sendWeb3FormsQuery(
       name,
       email,
       message,
-      subject: "PixMorphy — नया प्रश्न / Query",
+      subject: "PixMorphy — New question",
       from_name: "PixMorphy",
       botcheck: "",
     }),

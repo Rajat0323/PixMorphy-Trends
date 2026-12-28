@@ -1,110 +1,4 @@
-import type { Locale } from "./types";
-
-export type TranslationKey = keyof typeof translations.hi;
-
-const translations = {
-  hi: {
-    siteTagline: "GenAI करियर गाइड",
-    navHome: "मुख्य पृष्ठ",
-    navBlog: "ब्लॉग",
-    navQuery: "सवाल-जवाब",
-    navContact: "संपर्क",
-    navMenu: "मेनू",
-    navSearch: "लेख खोजें",
-    navBlogsBtn: "सभी गाइड",
-    langToggle: "English",
-    langToggleAria: "Switch site language to English",
-    footerDesc:
-      "छात्रों और शुरुआती पेशेवरों के लिए काम की करियर सलाह, सीखने के रास्ते और तकनीक पर साफ़, स्रोत-आधारित गाइड।",
-    footerTrust: "विश्वास",
-    footerCategories: "करियर ब्लॉग",
-    footerAbout: "हमारे बारे में",
-    footerContact: "संपर्क",
-    footerEditorial: "संपादकीय नीति",
-    footerPrivacy: "गोपनीयता नीति",
-    footerRss: "आरएसएस फ़ीड",
-    footerAllBlogs: "सभी ब्लॉग",
-    footerCareer: "करियर गाइड",
-    footerGovtToIt: "सरकारी से IT",
-    footerSalaryJourney: "वेतन और भूमिका की तुलना",
-    footerRights: "सर्वाधिकार सुरक्षित।",
-    blogSearchResults: "{count} लेख मिले",
-    shareWhatsapp: "व्हाट्सऐप",
-    shareFacebook: "फ़ेसबुक",
-    shareTelegram: "टेलीग्राम",
-    shareX: "एक्स",
-    postUpdatedPrefix: "अद्यतन",
-    homeEyebrow: "भारतीय छात्रों और करियर बदलने वालों के लिए",
-    homeTitle: "GenAI इंजीनियर कैसे बनें?",
-    homeP1: "मैंने RPA से शुरुआत की और अब GenAI पर काम करता हूँ। यहाँ मैं अपने अनुभव से बताता हूँ कि क्या सीखें, कौन सा प्रोजेक्ट बनाएँ और इंटरव्यू में अपने फैसले कैसे समझाएँ।",
-    homeP2:
-      "भूमिकाओं को समझें, अभ्यास से काम दिखाएँ और आवेदन करने की तैयारी करें। गाइड में उदाहरण, उपयोगी संसाधन और उनकी सीमाएँ साफ़ बताई जाती हैं।",
-    homeP3:
-      "नौकरी, वेतन या तय समय की गारंटी नहीं—बस जानकारी, जिसे आप अपने लक्ष्य और परिस्थिति के हिसाब से परख सकें।",
-    homeAskQuery: "प्रश्न पूछें",
-    homeBlogEyebrow: "ब्लॉग",
-    homeBlogTitle: "करियर और AI की नई पोस्ट",
-    homeBlogDesc: "सीखने के रास्ते, शुरुआती भूमिकाएँ, प्रोजेक्ट और वेतन-जानकारी को समझने के लिए उपयोगी लेख।",
-    homeViewAll: "सभी {count} ब्लॉग देखें →",
-    queryEyebrow: "प्रश्न पूछें",
-    queryTitle: "करियर, AI या पढ़ाई से जुड़ा कोई सवाल?",
-    queryDesc: "नीचे फॉर्म भरें — आपका संदेश सीधे हम तक पहुँचेगा।",
-    querySuccess: "धन्यवाद! आपका प्रश्न भेज दिया गया है। हम जल्द जवाब देंगे।",
-    formName: "आपका नाम",
-    formNamePlaceholder: "अपना नाम लिखें",
-    formEmail: "ईमेल",
-    formEmailPlaceholder: "you@email.com",
-    formMessage: "आपका प्रश्न / संदेश",
-    formMessagePlaceholder:
-      "करियर, नौकरी, AI, पढ़ाई या किसी भी विषय पर अपना सवाल यहाँ लिखें...",
-    formSubmit: "प्रश्न भेजें",
-    formSubmitting: "भेजा जा रहा है...",
-    formSuccess: "धन्यवाद! आपका संदेश भेज दिया गया है।",
-    formError:
-      "कुछ गलत हो गया। कृपया दोबारा कोशिश करें या संपर्क पृष्ठ से ईमेल करें।",
-    formMailtoHint:
-      "आपका ईमेल ऐप खुल गया होगा — वहाँ से Send दबाएँ, संदेश सीधे हम तक पहुँचेगा।",
-    formDirectEmail: "या सीधे ईमेल करें:",
-    blogHome: "मुख्य पृष्ठ",
-    blogTitle: "ब्लॉग",
-    blogEyebrow: "ब्लॉग संग्रह",
-    blogHeading: "करियर और AI के सभी गाइड",
-    blogDesc:
-      "पहली नौकरी, AI सीखने, प्रोजेक्ट बनाने और करियर बदलने से जुड़े लेख खोजें।",
-    blogAllCount: "गाइड ({count})",
-    blogSearchPlaceholder: "शीर्षक, विषय या कीवर्ड से खोजें...",
-    postFaqEyebrow: "अक्सर पूछे जाने वाले प्रश्न",
-    postFaqTitle: "पाठकों के सामान्य प्रश्नों के उत्तर",
-    postFaqDesc: "इस विषय से जुड़े त्वरित प्रश्न और सरल उत्तर।",
-    postRelatedEyebrow: "संबंधित लेख",
-    postRelatedTitle: "इस विषय से जुड़े और लेख",
-    postRelatedDesc: "यदि यह लेख उपयोगी लगा, तो ये संबंधित लेख भी देखें।",
-    postLatest: "नवीनतम लेख",
-    postCategories: "श्रेणियाँ",
-    postInternalLinks: "संबंधित लिंक",
-    postQueryEyebrow: "प्रश्न पूछें",
-    postQueryTitle: "इस विषय पर अपना सवाल भेजें",
-    postQueryDesc:
-      "नीचे फॉर्म भरें — आपका संदेश सीधे हम तक पहुँचेगा। विस्तृत जवाब blog या video के रूप में।",
-    postUpdated: "अद्यतन",
-    contactEyebrow: "संपर्क",
-    contactTitle: "प्रश्न, सुझाव या सहयोग के लिए संपर्क करें",
-    contactDesc: "करियर, AI, पढ़ाई या किसी भी विषय पर सीधे ईमेल कर सकते हैं।",
-    contactEmailLabel: "ईमेल",
-    contactEmailHint: "क्लिक करके सीधे ईमेल भेजें — कोई भी पाठक संपर्क कर सकता है।",
-    contactResponseTime: "अनुमानित उत्तर समय: २४ से ४८ घंटे",
-    contactFormLink: "त्वरित प्रश्न के लिए मुख्य पृष्ठ पर फॉर्म भी उपलब्ध है।",
-    contactFormLinkText: "मुख्य पृष्ठ पर फॉर्म",
-    shareLabel: "साझा करें",
-    adSponsored: "प्रायोजित सामग्री",
-    adSidebar: "डेस्कटॉप साइडबार विज्ञापन",
-    notFoundTitle: "Page nahi mila",
-    notFoundDesc:
-      "Yeh URL exist nahi karta ya move ho chuka hai. Homepage ya blog archive se continue karein.",
-    notFoundHome: "Go Home",
-    notFoundBlog: "Browse Blog",
-  },
-  en: {
+const labels = {
     siteTagline: "GenAI career guides",
     navHome: "Home",
     navBlog: "Blog",
@@ -113,8 +7,6 @@ const translations = {
     navMenu: "Menu",
     navSearch: "Search posts",
     navBlogsBtn: "All guides",
-    langToggle: "हिंदी",
-    langToggleAria: "Switch site language to Hindi",
     footerDesc:
       "Practical career guidance, learning paths, and clear technology explainers for students and early-career professionals.",
     footerTrust: "Trust",
@@ -203,11 +95,12 @@ const translations = {
       "This URL does not exist or has moved. Continue from the homepage or blog archive.",
     notFoundHome: "Go Home",
     notFoundBlog: "Browse Blog",
-  },
 } as const;
 
-export function t(locale: Locale, key: TranslationKey, vars?: Record<string, string | number>) {
-  let text: string = translations[locale][key] ?? translations.hi[key] ?? key;
+type TranslationKey = keyof typeof labels;
+
+export function tr(key: TranslationKey, vars?: Record<string, string | number>) {
+  let text: string = labels[key];
   if (vars) {
     for (const [k, v] of Object.entries(vars)) {
       text = text.replace(`{${k}}`, String(v));
@@ -216,7 +109,7 @@ export function t(locale: Locale, key: TranslationKey, vars?: Record<string, str
   return text;
 }
 
-export function getNavLabel(locale: Locale, id: string) {
+export function getNavLabel(id: string) {
   const map: Record<string, TranslationKey> = {
     home: "navHome",
     blog: "navBlog",
@@ -224,5 +117,5 @@ export function getNavLabel(locale: Locale, id: string) {
     contact: "navContact",
   };
   const key = map[id];
-  return key ? t(locale, key) : id;
+  return key ? tr(key) : id;
 }

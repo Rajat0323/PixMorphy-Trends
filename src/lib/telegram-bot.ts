@@ -43,17 +43,17 @@ export async function registerTelegramChat(chatId: string, firstName?: string) {
 
   const name = firstName ? ` ${firstName}` : "";
   const persistedNote = process.env.TELEGRAM_CHAT_ID
-    ? "Site ke query form se ab aapko messages yahan milenge."
-    : "Ab site ke query form se messages yahan aayenge. (Vercel mein TELEGRAM_CHAT_ID set karein taaki har deploy par stable rahe.)";
+    ? "Messages from the site will arrive here."
+    : "Messages will arrive here. Set TELEGRAM_CHAT_ID in Vercel to keep this chat connected across deployments.";
 
   return sendTelegramText(
     chatId,
     [
-      `✅ PixMorphy Telegram connect ho gaya${name}!`,
+      `✅ PixMorphy Telegram connected${name}!`,
       "",
       persistedNote,
       "",
-      `Aapka Chat ID: ${chatId}`,
+      `Your chat ID: ${chatId}`,
       "",
       "Query form: https://www.pixmorphy.in/#query",
     ].join("\n"),

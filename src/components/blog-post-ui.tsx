@@ -7,7 +7,7 @@ import { QueryForm } from "@/components/query-form";
 import { PostCard } from "@/components/post-card";
 import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/data/content";
-import { useLocale } from "@/lib/i18n/locale-provider";
+import { tr } from "@/lib/i18n/translations";
 import { getCategorySlug } from "@/lib/seo";
 
 type PostUpdatedLabelProps = {
@@ -15,7 +15,6 @@ type PostUpdatedLabelProps = {
 };
 
 export function PostUpdatedLabel({ date }: PostUpdatedLabelProps) {
-  const { tr } = useLocale();
   return (
     <span>
       {tr("postUpdatedPrefix")} {date}
@@ -44,7 +43,6 @@ export function BlogPostReferences({ references }: { references: { label: string
 }
 
 export function BlogPostInternalLinks({ links }: BlogPostInternalLinksProps) {
-  const { tr } = useLocale();
 
   return (
     <section className="rounded-[28px] border border-[color:var(--border)] bg-[linear-gradient(180deg,rgba(37,99,235,0.06),rgba(255,255,255,1))] p-6 shadow-[0_18px_42px_rgba(15,23,42,0.06)]">
@@ -67,7 +65,6 @@ export function BlogPostInternalLinks({ links }: BlogPostInternalLinksProps) {
 }
 
 export function BlogPostFaqSection({ children }: { children: React.ReactNode }) {
-  const { tr } = useLocale();
 
   return (
     <section className="rounded-[28px] border border-[color:var(--border)] bg-white p-6 shadow-[0_18px_42px_rgba(15,23,42,0.06)]">
@@ -82,7 +79,6 @@ export function BlogPostFaqSection({ children }: { children: React.ReactNode }) 
 }
 
 export function BlogPostQuerySection({ slug }: { slug: string }) {
-  const { tr } = useLocale();
   const redirectUrl = `${siteConfig.url}/blog/${slug}?sent=1#query`;
 
   return (
@@ -107,7 +103,6 @@ type BlogPostRelatedSectionProps = {
 };
 
 export function BlogPostRelatedSection({ relatedPosts }: BlogPostRelatedSectionProps) {
-  const { tr } = useLocale();
 
   return (
     <section className="space-y-6">
@@ -131,7 +126,6 @@ type BlogPostSidebarUiProps = {
 };
 
 export function BlogPostSidebarUi({ currentSlug, posts }: BlogPostSidebarUiProps) {
-  const { tr } = useLocale();
 
   return (
     <>

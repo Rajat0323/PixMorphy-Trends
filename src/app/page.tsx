@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
     type: "website",
-    locale: "hi_IN",
+    locale: "en_IN",
   },
 };
 
@@ -41,7 +41,7 @@ export default async function Home({ searchParams }: PageProps) {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    inLanguage: "hi-IN",
+    inLanguage: "en-IN",
   };
 
   return (

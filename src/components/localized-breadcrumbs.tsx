@@ -4,20 +4,18 @@ import Link from "next/link";
 import { getCategoryLabel } from "@/data/bhakti";
 import type { BreadcrumbItemInput } from "@/lib/breadcrumbs";
 import { getAbsoluteUrl, getCategorySlug } from "@/lib/seo";
-import { useLocale } from "@/lib/i18n/locale-provider";
-import { getNavLabel } from "@/lib/i18n/translations";
+import { getNavLabel, tr } from "@/lib/i18n/translations";
 
 type LocalizedBreadcrumbsProps = {
   items: BreadcrumbItemInput[];
 };
 
 export function LocalizedBreadcrumbs({ items }: LocalizedBreadcrumbsProps) {
-  const { locale, tr } = useLocale();
 
   const resolved = items.map((item) => {
     switch (item.type) {
       case "home":
-        return { label: getNavLabel(locale, "home"), href: "/" };
+        return { label: getNavLabel("home"), href: "/" };
       case "blog":
         return { label: tr("blogTitle"), href: "/blog" };
       case "allPosts":

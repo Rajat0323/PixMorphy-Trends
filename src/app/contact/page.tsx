@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ContactPageUi } from "@/components/contact-page-ui";
 
 export const metadata: Metadata = {
-  title: "संपर्क",
-  description: "PixMorphy को सुझाव या सुधार भेजने के लिए संपर्क करें।",
+  title: "Contact",
+  description: "Contact PixMorphy with feedback or suggested corrections.",
   alternates: {
     canonical: "/contact",
   },

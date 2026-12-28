@@ -125,7 +125,7 @@ function SectionBody({
 export function ExperienceDisclaimer({ note }: { note: string }) {
   return (
     <aside className="rounded-[24px] border border-amber-200 bg-amber-50/80 p-5 text-sm leading-7 text-amber-950">
-      <p className="font-semibold">व्यक्तिगत अनुभव — E-E-A-T नोट</p>
+      <p className="font-semibold">Firsthand experience</p>
       <p className="mt-2">{note}</p>
     </aside>
   );
@@ -286,7 +286,7 @@ export function BlogPostSections({ post }: { post: Post }) {
             />
             {section.actionItems?.length ? (
               <aside className="mt-6 rounded-[22px] border border-emerald-200 bg-emerald-50/90 p-5">
-                <p className="text-sm font-semibold text-emerald-900">आज का Task</p>
+                <p className="text-sm font-semibold text-emerald-900">Practice exercise</p>
                 <ul className="mt-3 space-y-2 text-sm leading-7 text-emerald-950">
                   {section.actionItems.map((item) => (
                     <li key={item} className="flex gap-2">

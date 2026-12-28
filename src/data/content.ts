@@ -8,21 +8,9 @@ export const siteConfig = {
   name: "PixMorphy",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.pixmorphy.in",
   description:
-    "GenAI इंजीनियर बनने के लिए क्या सीखें? RPA से AI में आए इंजीनियर के अनुभव से समझें कि प्रोजेक्ट कैसे बनाएँ, नतीजे कैसे जाँचें और पहली नौकरी की तैयारी कैसे करें।",
-  homepageTitle:
-    "GenAI इंजीनियर कैसे बनें? रोडमैप और प्रोजेक्ट | PixMorphy",
-  homepageKeywords: [
-    "career guidance hindi",
-    "indian students career",
-    "btech career india",
-    "ai career hindi",
-    "naukri tips hindi",
-    "graduation career guide",
-    "करियर मार्गदर्शन हिंदी",
-    "B.Tech करियर",
-    "भारतीय छात्र करियर",
-    "AI engineer salary india",
-  ],
+    "Learn how to become a GenAI engineer in India. Explore student roadmaps, hands-on projects and practical lessons from a career switch from RPA to AI.",
+  homepageTitle: "How to Become a GenAI Engineer in India | PixMorphy",
+  homepageKeywords: ["GenAI career roadmap", "AI projects for students", "AI engineer salary in India", "RPA to GenAI"],
   contactEmail: "",
   partnershipsEmail: "",
   telegramBotUsername: process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? "pixmorphy1_bot",
@@ -37,10 +25,10 @@ export const siteConfig = {
     { id: "contact", href: "/contact" },
   ] satisfies NavItem[],
   categories: [
-    { name: "सभी ब्लॉग", href: "/blog" },
-    { name: "करियर गाइड", href: "/category/career" },
+    { name: "All guides", href: "/blog" },
+    { name: "Career guides", href: "/category/career" },
     {
-      name: "सरकारी से IT",
+      name: "From exam preparation to IT",
       href: "/blog/sarkari-naukri-chhod-it-job-kaise-paye-2026-hindi",
     },
     {

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Devanagari, Poppins } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/data/content";
-import { LocaleProvider } from "@/lib/i18n/locale-provider";
 
 const headingFont = Poppins({
   variable: "--font-heading",
@@ -13,9 +12,9 @@ const headingFont = Poppins({
   weight: ["500", "600", "700"],
 });
 
-const bodyFont = Noto_Sans_Devanagari({
+const bodyFont = Inter({
   variable: "--font-body",
-  subsets: ["latin", "devanagari"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -47,14 +46,14 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    locale: "hi_IN",
+    locale: "en_IN",
     type: "website",
     images: [
       {
         url: `${siteConfig.url}/icon?size=512`,
         width: 512,
         height: 512,
-        alt: "पिक्समॉर्फी लोगो",
+        alt: "PixMorphy logo",
       },
     ],
   },
@@ -82,7 +81,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="hi-IN"
+      lang="en-IN"
       dir="ltr"
       data-scroll-behavior="smooth"
       className={`${headingFont.variable} ${bodyFont.variable} scroll-smooth`}
@@ -105,12 +104,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <div className="site-shell">
-          <LocaleProvider>
             <a href="#main-content" className="skip-link">Skip to main content</a>
             <SiteHeader />
             <div id="main-content" className="flex-1">{children}</div>
             <SiteFooter />
-          </LocaleProvider>
         </div>
       </body>
     </html>

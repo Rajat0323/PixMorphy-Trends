@@ -25,14 +25,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${label} — लेख`,
-    description: `PixMorphy par ${label} category ke Hindi career guides.`,
+    title: `${label} guides`,
+    description: `Explore career guides, AI learning plans and practical projects for students and early-career engineers.`,
     alternates: {
       canonical: `/category/${slug}`,
     },
     openGraph: {
       title: `${label} | PixMorphy`,
-      description: `PixMorphy par ${label} category ke Hindi career guides.`,
+      description: `Explore career guides, AI learning plans and practical projects for students and early-career engineers.`,
       url: `${siteConfig.url}/category/${slug}`,
       type: "website",
     },
@@ -54,16 +54,16 @@ export default async function CategoryPage({ params }: PageProps) {
       <div className="space-y-8">
         <Breadcrumbs
           items={[
-            { label: "मुख्य पृष्ठ", href: "/" },
-            { label: "सभी ब्लॉग", href: "/blog" },
+            { label: "Home", href: "/" },
+            { label: "All guides", href: "/blog" },
             { label: label ?? category },
           ]}
         />
         <SectionHeading
           as="h1"
-          eyebrow="श्रेणी"
-          title={`${label} — लेख`}
-          description={`${label} पर व्यावहारिक करियर मार्गदर्शन और सीखने की योजनाएँ।`}
+          eyebrow="Category"
+          title={`${label} guides`}
+          description={`Explore practical career advice and step-by-step learning plans.`}
         />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categoryPosts.map((post) => (

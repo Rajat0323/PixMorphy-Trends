@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/content";
-import { getNavLabel } from "@/lib/i18n/translations";
-import { useLocale } from "@/lib/i18n/locale-provider";
-import { LanguageToggle } from "@/components/language-toggle";
+import { getNavLabel, tr } from "@/lib/i18n/translations";
 import { MobileNav } from "@/components/mobile-nav";
 
 function SearchIcon() {
@@ -14,7 +12,6 @@ function SearchIcon() {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { locale, tr } = useLocale();
 
   return (
     <header className="site-header sticky top-0 z-50">
@@ -37,14 +34,13 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-[color:var(--text-secondary)] transition hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--accent)]"
               >
-                {getNavLabel(locale, item.id)}
+                {getNavLabel(item.id)}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageToggle />
           <Link href="/blog" aria-label={tr("navSearch")} className="hidden h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--surface)] text-[color:var(--text-secondary)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] sm:inline-flex">
             <SearchIcon />
           </Link>
