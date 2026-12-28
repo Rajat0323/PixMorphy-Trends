@@ -2,7 +2,7 @@ import type { Post } from "./types";
 
 export const genaiCoursesEngineeringPost: Post = {
   slug: "generative-ai-courses-engineering-students-roadmap-2026-hindi",
-  title: "A Practical Generative AI Learning Roadmap for Engineering Students",
+  title: "Generative AI Roadmap for Engineering Students",
   excerpt: "Learn the foundations, build a small retrieval app, test its limits, and turn the work into a portfolio project. Choose free learning resources by what they teach—not by certificate promises.",
   category: "Career",
   publishedAt: "2026-08-02",
@@ -39,6 +39,7 @@ export const genaiCoursesEngineeringPost: Post = {
   ],
   relatedSlugs: ["ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi", "ai-engineer-salary-india-2026-real-journey", "btech-fresher-ai-career-strategy-2025-2026-hindi"],
   internalLinks: [
+    { label: "Build a GenAI invoice extraction project", href: "/invoice-ai-project" },
     { label: "A beginner's AI career roadmap", href: "/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi" },
     { label: "How to compare AI salary offers", href: "/blog/ai-engineer-salary-india-2026-real-journey" },
     { label: "Plan your first technology role", href: "/blog/btech-fresher-ai-career-strategy-2025-2026-hindi" },

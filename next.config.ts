@@ -54,6 +54,9 @@ const remoteImageHosts = [
 ] as const;
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/blog-blog", destination: "/blog", permanent: true }];
+  },
   images: {
     remotePatterns: remoteImageHosts.map((hostname) => ({
       protocol: "https",

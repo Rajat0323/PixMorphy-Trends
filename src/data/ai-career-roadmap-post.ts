@@ -2,8 +2,8 @@ import type { Post } from "./types";
 
 export const aiCareerRoadmapPost: Post = {
   slug: "ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi",
-  title: "How to Start an AI Career: A Roadmap for Beginners",
-  excerpt: "Choose an AI role before choosing a course. This guide explains the skills to build, a small project to try, ways to evaluate it, and how to prepare for entry-level applications.",
+  title: "AI Career Roadmap for Beginners: Skills and First Project",
+  excerpt: "Choose an AI role, build a small retrieval app and test its answers. Learn what to include in your portfolio for entry-level AI jobs.",
   category: "Career",
   publishedAt: "2026-07-28",
   updatedAt: "2026-10-18",
@@ -39,6 +39,8 @@ export const aiCareerRoadmapPost: Post = {
   ],
   relatedSlugs: ["generative-ai-courses-engineering-students-roadmap-2026-hindi", "ai-engineer-salary-india-2026-real-journey", "btech-fresher-ai-career-strategy-2025-2026-hindi"],
   internalLinks: [
+    { label: "Try the invoice extraction project for beginners", href: "/invoice-ai-project" },
+    { label: "Explore the agentic AI engineer roadmap", href: "/blog/agentic-ai-engineer-roadmap-2026" },
     { label: "A practical generative AI learning roadmap", href: "/blog/generative-ai-courses-engineering-students-roadmap-2026-hindi" },
     { label: "How to compare salary offers", href: "/blog/ai-engineer-salary-india-2026-real-journey" },
     { label: "Build a plan for your first technology job", href: "/blog/btech-fresher-ai-career-strategy-2025-2026-hindi" },
