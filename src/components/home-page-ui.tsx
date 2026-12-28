@@ -33,6 +33,15 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, canSend, s
         { title: "वेतन और भूमिकाएँ समझनी हैं", detail: "Salary guide को संदर्भ की तरह पढ़ें और पूरे offer की तुलना करें।", href: "/blog/ai-engineer-salary-india-2026-real-journey" },
       ];
 
+  const switchGuide = latestCmsPosts.find(post => post.slug === "from-rf-engineer-to-genai-engineer-career-switch");
+  if (switchGuide) {
+    careerPaths[2] = {
+      title: locale === "en" ? "I’m switching to GenAI" : "मुझे GenAI में करियर बदलना है",
+      detail: locale === "en" ? "Follow an RF engineer’s transition and identify skills you can reuse." : "एक RF इंजीनियर के सफ़र से समझें कि पुरानी स्किल नए काम में कैसे लगाएँ।",
+      href: `/blog/${switchGuide.slug}`,
+    };
+  }
+
   const visibleStaticPosts = latestPosts.slice(0, Math.max(0, 6 - latestCmsPosts.length));
   const visiblePostsCount = latestCmsPosts.length + visibleStaticPosts.length;
 

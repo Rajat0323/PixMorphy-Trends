@@ -43,7 +43,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: inherit; text-decoration: none; }
+@layer base { a { color: inherit; text-decoration: none; } }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 3px solid #8cbf39;
   outline-offset: 3px;
@@ -162,3 +162,10 @@ button, input, textarea { font: inherit; }
 html:lang(hi) .home-hero__eyebrow, html:lang(hi) .eyebrow { letter-spacing:.03em; font-size:.88rem; }
 html:lang(hi) #home-title { letter-spacing:0; line-height:1.36; }
 @media(max-width:480px){.home-hero{padding:1.25rem}.home-hero__aside{padding:1.1rem}#home-title{font-size:2rem}}
+
+#home-title, .home-hero__eyebrow { text-wrap: balance; }
+.home-hero__content { min-width: 0; }
+@media(max-width:380px) {
+  .site-header > div { gap:.35rem; padding-inline:.65rem; }
+  .site-header > div > a { gap:.4rem; }
+}
