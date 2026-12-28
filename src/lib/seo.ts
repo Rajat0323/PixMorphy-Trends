@@ -37,3 +37,13 @@ export function getActiveCategorySlugs() {
   const slugs = new Set(posts.map((post) => getCategorySlug(post.category)));
   return [...slugs];
 }
+
+export function cmsCanonical(slug: string, value: unknown) {
+  const fallback = getAbsoluteUrl(`/blog/${slug}`);
+  const candidate = String(value ?? "").trim();
+  if (!candidate || !URL.canParse(candidate, siteConfig.url)) return fallback;
+  const url = new URL(candidate, siteConfig.url);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return fallback;
+  url.hash = "";
+  return url.href;
+}

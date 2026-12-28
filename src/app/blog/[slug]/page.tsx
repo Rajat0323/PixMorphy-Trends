@@ -26,7 +26,7 @@ import { ShareButtons } from "@/components/share-buttons";
 import { authors, getPostBySlug, getRelatedPosts, posts, siteConfig } from "@/data/content";
 import { getCategoryLabel } from "@/data/bhakti";
 import { getBlogCoverUrl, getBlogSocialCoverUrl } from "@/lib/blog-cover";
-import { getAbsoluteImageUrl, getAbsoluteUrl } from "@/lib/seo";
+import { cmsCanonical, getAbsoluteImageUrl, getAbsoluteUrl } from "@/lib/seo";
 import { getCmsPublishedPost } from "@/lib/cms-db";
 import { sanitizeCmsContent } from "@/lib/cms-content";
 import { CmsFeaturedImage } from "@/components/cms-featured-image";
@@ -75,11 +75,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const title = String(cmsPost.seo_title || cmsPost.title);
     const description = String(cmsPost.meta_description || cmsPost.excerpt || "");
     const image = getCmsImageUrl(cmsPost.featured_image);
-    const articleUrl = getAbsoluteUrl(`/blog/${slug}`);
+    const articleUrl = cmsCanonical(slug, cmsPost.canonical);
     return {
       title,
       description,
-      alternates: { canonical: String(cmsPost.canonical_url || articleUrl) },
+      alternates: { canonical: articleUrl },
       openGraph: {
         title: String(cmsPost.og_title || title),
         description: String(cmsPost.og_description || description),
@@ -139,7 +139,7 @@ export default async function BlogPage({ params }: PageProps) {
   const { slug } = await params;
   const cmsPost = await getCmsPublishedPost(slug);
   if (cmsPost) {
-    const articleUrl = getAbsoluteUrl(`/blog/${slug}`);
+    const articleUrl = cmsCanonical(slug, cmsPost.canonical);
     const publishedAt = String(cmsPost.published_at ?? cmsPost.created_at ?? "");
     const updatedAt = String(cmsPost.updated_at ?? publishedAt);
     const authorName = "PixMorphy Editorial Team";
