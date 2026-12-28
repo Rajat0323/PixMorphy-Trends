@@ -155,6 +155,13 @@ export default async function BlogPage({ params }: PageProps) {
     const suggested = slug === salarySlug
       ? [{ label: "Compare two offers beyond base pay", href: "/blog/ai-engineer-salary-india-2026-real-journey" }]
       : [{ label: "Build a retrieval evaluation set", href: "/blog/rag-evaluation-for-beginners" }];
+    if (slug === "agentic-ai-engineer-roadmap-2026") {
+      suggested.push(
+        { label: "Test automated ticket routing with a review queue", href: "/blog/ai-ticket-classification-project" },
+        { label: "From RF engineering to GenAI through automation", href: "/blog/from-rf-engineer-to-genai-engineer-career-switch" },
+        { label: "Compare AI engineer salaries in India and the US", href: "/blog/" + salarySlug },
+      );
+    }
     suggested.push({ label: "Browse career paths and projects", href: "/category/career" });
     for (const link of suggested) {
       if (link.href !== "/blog/" + slug && !internalLinks.some(item => item.href === link.href)) internalLinks.push(link);

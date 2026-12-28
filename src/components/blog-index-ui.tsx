@@ -3,9 +3,7 @@
 import type { Post } from "@/data/content";
 import type { CmsPostPreview } from "@/data/types";
 import { BlogSearch } from "@/components/blog-search";
-import { CmsPostCard } from "@/components/cms-post-card";
 import { LocalizedBreadcrumbs } from "@/components/localized-breadcrumbs";
-import { PostCard } from "@/components/post-card";
 import { SectionHeading } from "@/components/section-heading";
 import { tr } from "@/lib/i18n/translations";
 
@@ -26,20 +24,7 @@ export function BlogIndexUi({ posts, cmsPosts, initialQuery }: BlogIndexUiProps)
         title={tr("blogHeading")}
         description={tr("blogDesc")}
       />
-      <BlogSearch posts={posts} cmsPosts={cmsPosts} initialQuery={initialQuery} />
-      <section className="space-y-6">
-        <h2 className="text-xl font-semibold text-[color:var(--text-primary)]">
-          {tr("blogAllCount", { count: posts.length + cmsPosts.length })}
-        </h2>
-        <div className="blog-card-grid">
-          {cmsPosts.map((post) => (
-            <CmsPostCard key={post.slug} post={post} />
-          ))}
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
-      </section>
+      <BlogSearch key={initialQuery} posts={posts} cmsPosts={cmsPosts} initialQuery={initialQuery} />
     </div>
   );
 }

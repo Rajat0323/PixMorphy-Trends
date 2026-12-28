@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { posts, siteConfig } from "@/data/content";
 import { cmsCanonical, getActiveCategorySlugs } from "@/lib/seo";
-import { cmsDb } from "@/lib/cms-db";
+import { cmsDb, publicModified } from "@/lib/cms-db";
 
 // Refresh even when a CMS publish does not invalidate this route.
 export const revalidate = 300;
@@ -79,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         articles.delete(slug);
         continue;
       }
-      addArticle(slug, slug === "from-rf-engineer-to-genai-engineer-career-switch" ? "2026-12-28" : String(row.updated_at ?? row.published_at));
+      addArticle(slug, publicModified(slug, row.updated_at ?? row.published_at));
     }
   }
 

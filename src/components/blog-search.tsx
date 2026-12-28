@@ -1,31 +1,32 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { PostCard } from "@/components/post-card";
+import { CmsPostCard } from "@/components/cms-post-card";
 import type { Post } from "@/data/content";
 import type { CmsPostPreview } from "@/data/types";
 import { getCategoryLabel } from "@/data/bhakti";
 import { tr } from "@/lib/i18n/translations";
 
 type BlogSearchProps = { posts: Post[]; cmsPosts: CmsPostPreview[]; initialQuery?: string };
-type SearchResult = { slug: string; title: string; excerpt: string; category: string; author: string; keywords: string[]; publishedAt?: string | null };
+type SearchResult = { source: Post | CmsPostPreview; slug: string; title: string; excerpt: string; category: string; author: string; keywords: string[]; publishedAt?: string | null };
 
 export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchProps) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState("");
 
   const searchablePosts = useMemo<SearchResult[]>(() => [
-    ...cmsPosts.map((post) => ({ slug: post.slug, title: post.title, excerpt: post.excerpt, category: (post.categories ?? []).join(" · "), author: post.author || "PixMorphy", keywords: post.tags ?? [], publishedAt: post.published_at })),
-    ...posts.map((post) => ({ slug: post.slug, title: post.title, excerpt: post.excerpt, category: getCategoryLabel(post.category), author: post.author, keywords: post.keywords, publishedAt: post.publishedAt })),
-  ], [posts, cmsPosts]);
+    ...cmsPosts.map((post) => ({ source: post, slug: post.slug, title: post.title, excerpt: post.excerpt, category: (post.categories ?? []).join(" · "), author: post.author || "PixMorphy", keywords: post.tags ?? [], publishedAt: post.published_at })),
+    ...posts.filter(post => !cmsPosts.some(item => item.slug === post.slug)).map((post) => ({ source: post, slug: post.slug, title: post.title, excerpt: post.excerpt, category: getCategoryLabel(post.category), author: post.author, keywords: post.keywords, publishedAt: post.publishedAt })),
+  ].sort((a, b) => Date.parse(b.publishedAt || "1970-01-01") - Date.parse(a.publishedAt || "1970-01-01")), [posts, cmsPosts]);
 
   const categories = [...new Set(searchablePosts.flatMap((post) => post.category.split(" · ").filter(Boolean)))];
   const filteredPosts = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
+    const terms = query.toLowerCase().trim().split(/\s+/);
     return searchablePosts.filter((post) => {
       const categoryMatch = !category || post.category.split(" · ").includes(category);
       const searchableText = [post.title, post.excerpt, post.category, post.author, ...post.keywords].join(" ").toLocaleLowerCase();
-      return categoryMatch && (!normalized || searchableText.includes(normalized));
+      return categoryMatch && terms.every(term => searchableText.includes(term));
     });
   }, [searchablePosts, query, category]);
 
@@ -52,26 +53,16 @@ export function BlogSearch({ posts, cmsPosts, initialQuery = "" }: BlogSearchPro
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[color:var(--border)] pb-3">
-        <h2 className="text-base font-bold text-[color:var(--text-primary)]">{tr("blogAllCount", { count: filteredPosts.length })}</h2>
-        <p aria-live="polite" className="text-sm text-[color:var(--text-muted)]">{tr("blogSearchResults", { count: filteredPosts.length })}</p>
-      </div>
+      <h2 aria-live="polite" className="text-xl font-semibold text-[color:var(--text-primary)]">
+        {filteredPosts.length} {filteredPosts.length === 1 ? "guide" : "guides"}
+      </h2>
 
       {filteredPosts.length ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {filteredPosts.map((post) => (
-            <article key={post.slug} className="search-result-card">
-              <Link href={`/blog/${post.slug}`} className="block p-5 sm:p-6">
-                <p className="text-xs font-bold text-[color:var(--accent)]">{post.category}</p>
-                <h3 className="mt-2 text-lg font-bold leading-7 tracking-tight text-[color:var(--text-primary)]">{post.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-6 text-[color:var(--text-secondary)]">{post.excerpt}</p>
-                <div className="mt-5 flex items-center justify-between gap-3 text-xs text-[color:var(--text-muted)]">
-                  <span>{post.author}</span>
-                  {post.publishedAt ? <time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("en-IN")}</time> : null}
-                </div>
-              </Link>
-            </article>
-          ))}
+        <div className="blog-card-grid">
+          {filteredPosts.map(({ source }) => "published_at" in source
+            ? <CmsPostCard key={source.slug} post={source} />
+            : <PostCard key={source.slug} post={source} />
+          )}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-[color:var(--border-strong)] bg-[color:var(--surface)] px-6 py-12 text-center">

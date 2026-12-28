@@ -6,7 +6,7 @@ export const aiCareerRoadmapPost: Post = {
   excerpt: "Choose an AI role, build a small retrieval app and test its answers. Learn what to include in your portfolio for entry-level AI jobs.",
   category: "Career",
   publishedAt: "2026-07-28",
-  updatedAt: "2026-10-18",
+  updatedAt: "2026-12-28",
   readTime: "8 min read",
   author: "PixMorphy Editorial Team",
   layoutVariant: "roadmap",

@@ -33,11 +33,28 @@ const publicTransition = {
   <p>Explain the trade-off. Sending every invoice for review prevents automatic mistakes but saves no review time. A useful demo shows which cases you can handle reliably and which still need a person.</p>`,
 };
 
+// Public features added independently of the CMS editor.
+const revisions: Record<string, string> = {
+  "ai-engineer-salary-2026-usa-vs-india": "2026-12-28",
+  "agentic-ai-engineer-roadmap-2026": "2026-12-29",
+};
+
+export function publicModified(slug: string, timestamp: unknown) {
+  if (slug === transitionSlug) return transition.updated_at;
+  const date = new Date(String(timestamp));
+  const revision = revisions[slug];
+  if (typeof revision === "string" && !(date.getTime() >= Date.parse(revision))) {
+    return new Date(revision).toISOString();
+  }
+  return Number.isFinite(date.getTime()) ? date.toISOString() : "";
+}
+
 export async function getCmsPublishedPost(slug: string) {
   if (!process.env.DATABASE_URL) return null;
   try { const rows=await cmsDb()`SELECT * FROM cms_posts WHERE slug=${slug} AND status='published'`; const row = rows[0];
     if (!row) return null;
     const published: Record<string, unknown> = slug === transitionSlug ? { ...row, ...publicTransition } : row;
+    published.updated_at = publicModified(slug, row.updated_at ?? row.published_at);
     return published; }
   catch { return null; }
 }
@@ -54,7 +71,7 @@ export async function getCmsPublishedPosts(limit = 100): Promise<CmsPostPreview[
       LIMIT ${safeLimit}
     `;
     return (rows as unknown as CmsPostPreview[]).map(post =>
-      post.slug === transitionSlug ? { ...post, ...transition } : post
+      post.slug === transitionSlug ? { ...post, ...transition } : { ...post, updated_at: publicModified(post.slug, post.updated_at ?? post.published_at) }
     );
   } catch (error) {
     console.error("Could not load published CMS articles", error);
