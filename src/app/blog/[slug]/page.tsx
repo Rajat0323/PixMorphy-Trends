@@ -32,6 +32,10 @@ import { sanitizeCmsContent } from "@/lib/cms-content";
 import { CmsFeaturedImage } from "@/components/cms-featured-image";
 import { getCmsImageUrl } from "@/lib/cms-image";
 
+import { SalaryConverter } from "@/components/salary-converter";
+
+const salarySlug = "ai-engineer-salary-2026-usa-vs-india";
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -72,8 +76,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const cmsPost = await getCmsPublishedPost(slug);
   if (cmsPost) {
-    const title = String(cmsPost.seo_title || cmsPost.title);
-    const description = String(cmsPost.meta_description || cmsPost.excerpt || "");
+    const savedTitle = String(cmsPost.seo_title || cmsPost.title);
+    const useSalarySnippet = slug === salarySlug && savedTitle === "AI Engineer Salary 2026: USA vs India and 5 IT Roles";
+    const title = useSalarySnippet ? "AI Engineer Salary 2026: USA vs India in USD and INR" : savedTitle;
+    const description = useSalarySnippet ? "Compare US and Indian AI engineer salary ranges for 2026, convert annual USD pay to rupees and see how four other tech roles compare." : String(cmsPost.meta_description || cmsPost.excerpt || "");
     const image = getCmsImageUrl(cmsPost.featured_image);
     const articleUrl = cmsCanonical(slug, cmsPost.canonical);
     return {
@@ -186,12 +192,27 @@ export default async function BlogPage({ params }: PageProps) {
           </div>
           <h1 className="headline-font mt-5 text-3xl font-bold leading-tight tracking-tight text-[color:var(--text-primary)] sm:text-5xl">{String(cmsPost.title)}</h1>
           {cmsPost.excerpt ? <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--text-secondary)]">{String(cmsPost.excerpt)}</p> : null}
+          {slug === salarySlug && <SalaryConverter />}
           {cmsPost.featured_image ? (
             <figure className="mt-8 overflow-hidden rounded-xl border border-[color:var(--border)]">
               <CmsFeaturedImage src={String(cmsPost.featured_image)} alt={String(cmsPost.featured_image_alt ?? "")} title={String(cmsPost.title)} />
             </figure>
           ) : null}
           <div className="cms-article-body mt-8" dangerouslySetInnerHTML={{ __html: sanitizeCmsContent(cmsPost.content) }} />
+          {slug === "agentic-ai-engineer-roadmap-2026" && (
+            <section className="mt-8 space-y-3 rounded-xl border border-[color:var(--border)] p-5">
+              <h2 className="text-xl font-bold">Agentic AI portfolio checklist</h2>
+              <p>Use this checklist to turn a demo into a project you can explain in an interview. Start with the <Link className="underline" href="/invoice-ai-project">invoice extraction project</Link>.</p>
+              <ol className="list-decimal space-y-2 pl-5">
+                <li>Define the decision. Should the agent accept an invoice, ask for missing fields or send it for review?</li>
+                <li>Prepare ten fictional invoices. Include a duplicate, a missing date and a total that disagrees with the line items. Write the expected decision for each.</li>
+                <li>Run a simple rules-based version first. Record which decisions it gets right and where it fails.</li>
+                <li>Give the agent a read-only lookup tool and log each call. Require human approval before any change to a record.</li>
+                <li>Run both versions on the same examples. Report correct decisions out of ten, unnecessary tool calls, latency and cost. Describe one failure you could reproduce.</li>
+              </ol>
+              <p>Save the checklist with your project notes using Print and then Save as PDF.</p>
+            </section>
+          )}
           {internalLinks.length ? (
             <nav aria-label="Related guides" className="mt-10 rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-5">
               <h2 className="text-lg font-bold text-[color:var(--text-primary)]">Related guides</h2>

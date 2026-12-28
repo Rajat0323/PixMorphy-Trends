@@ -7,8 +7,8 @@ export const careerPosts: Post[] = [
   aiCareerRoadmapPost,
   {
     slug: "ai-engineer-salary-india-2026-real-journey",
-    title: "How to Compare AI Engineer Salaries in India and the US",
-    excerpt: "A salary guide is a starting point, not a personal forecast. Use this checklist to compare job scope, source quality, location, and the full compensation package without treating unlike data as equivalent.",
+    title: "How to Compare AI Job Offers in India and the US",
+    excerpt: "Compare base pay, bonuses, equity and living costs using a checklist for AI job offers. Learn which salary benchmarks apply to your role.",
     category: "Career",
     publishedAt: "2026-07-21",
     updatedAt: "2026-10-18",
@@ -41,6 +41,7 @@ export const careerPosts: Post[] = [
     ],
     relatedSlugs: ["generative-ai-courses-engineering-students-roadmap-2026-hindi", "ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi", "btech-fresher-ai-career-strategy-2025-2026-hindi"],
     internalLinks: [
+      { label: "See 2026 US and India salary ranges for five tech roles", href: "/blog/ai-engineer-salary-2026-usa-vs-india" },
       { label: "Learn applied AI step by step", href: "/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi" },
       { label: "Plan a generative AI project", href: "/blog/generative-ai-courses-engineering-students-roadmap-2026-hindi" },
       { label: "Build evidence for your first role", href: "/blog/btech-fresher-ai-career-strategy-2025-2026-hindi" },
@@ -48,8 +49,8 @@ export const careerPosts: Post[] = [
   },
   {
     slug: "sarkari-naukri-chhod-it-job-kaise-paye-2026-hindi",
-    title: "How to Start a Technology Career After Exam Preparation",
-    excerpt: "A practical return-to-work plan for graduates: explain a study period truthfully, choose a realistic entry role, and build current evidence employers can review.",
+    title: "How to Get an IT Job After Government Exam Preparation",
+    excerpt: "Use a four-week plan to choose an entry-level IT role, explain an exam preparation gap on your resume and build a project for interviews.",
     category: "Career",
     publishedAt: "2026-07-12",
     updatedAt: "2026-10-18",
@@ -88,8 +89,8 @@ export const careerPosts: Post[] = [
   },
   {
     slug: "btech-fresher-ai-career-strategy-2025-2026-hindi",
-    title: "Your First Technology Job: A Practical Plan for Graduates",
-    excerpt: "Choose a role, build one clear project, and apply with evidence. A realistic guide for new graduates that does not promise a shortcut or a guaranteed offer.",
+    title: "How to Get Your First IT Job as a B.Tech Fresher",
+    excerpt: "Choose an entry-level role, build a portfolio project and practise explaining it in interviews with this first-month checklist for graduates.",
     category: "Career",
     publishedAt: "2026-07-05",
     updatedAt: "2026-10-18",
