@@ -27,11 +27,7 @@ export default function AboutPage() {
           <p>PixMorphy पर मैं अपना अनुभव, अभ्यास और सार्वजनिक स्रोतों पर आधारित वेतन की जानकारी अलग रखता हूँ। किसी एक व्यक्ति की सैलरी पूरे बाज़ार का औसत नहीं होती।</p>
           <p lang="en">I’m Rajat Gupta, a GenAI engineer with a background in robotic process automation. I write for students and engineers changing careers. Start with the <Link className="underline" href="/blog">career guides</Link> or try the invoice project and bring your results to an interview.</p>
           <p>
-            Suggestions or corrections ke liye{" "}
-            <Link href="/contact" className="text-[color:var(--accent)]">
-              contact page
-            </Link>{" "}
-            or use the query form on the home page.
+            <Link href="/#query" className="underline">करियर से जुड़े सवाल और जवाब →</Link>
           </p>
         </div>
       </div>

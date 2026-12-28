@@ -5,8 +5,15 @@ import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/data/content";
 import { useLocale } from "@/lib/i18n/locale-provider";
 
-export function ContactPageUi() {
-  const { tr } = useLocale();
+export function ContactPageUi({ canSend }: { canSend: boolean }) {
+  const { tr, locale } = useLocale();
+  if (!canSend && !siteConfig.contactEmail) {
+    return <section className="mx-auto max-w-2xl py-12">
+      <h1 className="headline-font text-4xl font-semibold">{locale === "en" ? "Contact PixMorphy" : "PixMorphy से संपर्क"}</h1>
+      <p className="my-6 leading-8">{locale === "en" ? "Direct messages are temporarily unavailable. You can still browse answers about first projects, Python and switching from automation." : "अभी सीधे संदेश भेजने की सुविधा उपलब्ध नहीं है। पहले प्रोजेक्ट, Python और ऑटोमेशन से GenAI में आने के बारे में सवालों के जवाब पढ़ें।"}</p>
+      <Link className="font-semibold underline" href="/#query">{locale === "en" ? "Career questions" : "करियर से जुड़े सवाल"} →</Link>
+    </section>;
+  }
 
   return (
     <div className="rounded-[32px] border border-[color:var(--border)] bg-white p-6 shadow-[0_18px_42px_rgba(15,23,42,0.06)] sm:p-8">

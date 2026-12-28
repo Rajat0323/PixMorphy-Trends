@@ -38,7 +38,7 @@ export default function InvoiceProject() {
       <p className="mt-3">For example, if the only error is ₹500 instead of ₹590 on IN-03, the field score is 14/15 (93.3%). Only 4/5 invoices are fully correct (80%). A payment workflow needs that second number.</p>
       <h2 className="mt-9 text-2xl font-bold">3. Show your engineering decision</h2>
       <p className="mt-3">Route missing totals to a reviewer, even when the model correctly returns null. Test a sixth invoice with a discount. Save your prompt, model name, date, expected JSON, actual output and review decision in a README. Explain what changed on the sixth example. Five practice cases cannot establish production accuracy.</p>
-      <div className="mt-10 flex flex-wrap gap-6 border-t border-black/15 pt-6 font-bold"><Link className="underline" href="/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi">AI learning roadmap →</Link><Link className="underline" href="/#query">Ask a project question →</Link></div>
+      <div className="mt-10 flex flex-wrap gap-6 border-t border-black/15 pt-6 font-bold"><Link className="underline" href="/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi">AI learning roadmap →</Link><Link className="underline" href="/#query">Career questions →</Link></div>
     </main>
   );
 }

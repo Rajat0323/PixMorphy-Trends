@@ -13,10 +13,11 @@ type HomePageUiProps = {
   latestPosts: Post[];
   latestCmsPosts: CmsPostPreview[];
   totalPosts: number;
+  canSend: boolean;
   showSentMessage: boolean;
 };
 
-export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, showSentMessage }: HomePageUiProps) {
+export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, canSend, showSentMessage }: HomePageUiProps) {
   const { tr, locale } = useLocale();
   const careerPaths = locale === "en"
     ? [
@@ -95,7 +96,7 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, showSentMe
         ) : null}
       </section>
 
-      <section id="query" className="grid gap-8 rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 sm:grid-cols-[.85fr_1.15fr] sm:p-9">
+      {canSend ? <section id="query" className="grid gap-8 rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 sm:grid-cols-[.85fr_1.15fr] sm:p-9">
         <div>
           <p className="eyebrow">{tr("queryEyebrow")}</p>
           <h2 className="headline-font mt-4 text-2xl font-semibold leading-tight tracking-tight text-[color:var(--text-primary)] sm:text-3xl">{tr("queryTitle")}</h2>
@@ -106,7 +107,21 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, showSentMe
           {showSentMessage ? <p className="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{tr("querySuccess")}</p> : null}
           <QueryForm />
         </div>
-      </section>
+      </section> : (
+        <section id="query" className="mx-auto max-w-3xl">
+          <h2 className="headline-font mb-5 text-3xl font-semibold">{locale === "en" ? "GenAI career questions" : "GenAI करियर से जुड़े सवाल"}</h2>
+          {(locale === "en" ? [
+            ["What should I learn before building an AI agent?", "Write a Python script that reads JSON, calls an API and handles a timeout. Test it with missing and malformed data before adding a model."],
+            ["How can I show experience as a fresher?", "Show one working demo, a small test set and a failure you fixed. In your README, explain how you scored the result and where a person must review it."],
+            ["Which automation skills transfer to GenAI?", "Process mapping, exception handling and validation all transfer. Keep exact checks in code and test a model on the inputs that vary, such as invoice layouts."]
+          ] : [
+            ["AI एजेंट बनाने से पहले क्या सीखूँ?", "Python में ऐसा प्रोग्राम लिखें जो JSON पढ़े, API कॉल करे और टाइमआउट संभाले। मॉडल जोड़ने से पहले अधूरे और गलत डेटा के साथ इसे जाँचें।"],
+            ["फ्रेशर अपने काम का सबूत कैसे दे?", "एक चलता हुआ डेमो, कुछ टेस्ट केस और एक ऐसी गलती दिखाएँ जो आपने सुधारी हो। README में लिखें कि आपने नतीजे कैसे जाँचे और इंसान की ज़रूरत कहाँ पड़ी।"],
+            ["RPA की कौन सी स्किल GenAI में काम आती है?", "प्रक्रिया समझना, गलतियाँ संभालना और नतीजे जाँचना। तय नियम कोड में रखें। अलग-अलग फ़ॉर्मैट वाले बिल पढ़ने जैसे काम पर मॉडल को परखें।"]
+          ]).map(([q,answer]) => <details key={q} className="border-t border-black/15 py-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-7">{answer}</p></details>)}
+          <Link className="font-semibold underline" href="/invoice-ai-project">{locale === "en" ? "Try the invoice project" : "बिल वाला प्रोजेक्ट आज़माएँ"} →</Link>
+        </section>
+      )}
     </div>
   );
 }

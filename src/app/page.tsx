@@ -55,6 +55,7 @@ export default async function Home({ searchParams }: PageProps) {
         latestPosts={latestPosts}
         latestCmsPosts={cmsPosts.slice(0, 3)}
         totalPosts={posts.length + cmsPosts.length}
+        canSend={Boolean(siteConfig.contactEmail || process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || process.env.TELEGRAM_BOT_TOKEN)}
         showSentMessage={sent === "1"}
       />
     </main>
