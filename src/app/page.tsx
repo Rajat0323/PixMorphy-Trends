@@ -6,7 +6,7 @@ import { getCmsPublishedPosts } from "@/lib/cms-db";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: siteConfig.homepageTitle,
+  title: { absolute: siteConfig.homepageTitle },
   description: siteConfig.description,
   keywords: siteConfig.homepageKeywords,
   alternates: {

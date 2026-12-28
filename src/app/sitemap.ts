@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.4,
     },
+    { url: `${siteConfig.url}/invoice-ai-project` },
     ...getActiveCategorySlugs().map((slug) => ({
       url: `${siteConfig.url}/category/${slug}`,
       changeFrequency: "weekly" as const,

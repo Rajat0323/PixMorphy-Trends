@@ -150,3 +150,15 @@ button, input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+@media (min-width: 960px) {
+  .home-hero { grid-template-columns: minmax(0,1.36fr) minmax(320px,1fr); align-items:center; gap:clamp(2rem,4vw,4rem); padding:clamp(2.25rem,4vw,4rem); }
+}
+.home-hero__aside { background:#103128; box-shadow:0 12px 32px #071e1826; }
+.home-hero .path-button { display:inline-flex; align-items:center; gap:1rem; padding:.85rem 1.25rem; background:var(--highlight); color:#11362e; border-radius:2rem; font-weight:700; }
+.home-hero .path-button:hover { background:white; }
+.home-hero .exercise-link { display:inline-block; color:var(--highlight); font-weight:600; font-size:.94rem; padding-top:.5rem; }
+.home-hero a:hover { text-decoration:underline; text-underline-offset:4px; }
+html:lang(hi) .home-hero__eyebrow, html:lang(hi) .eyebrow { letter-spacing:.03em; font-size:.88rem; }
+html:lang(hi) #home-title { letter-spacing:0; line-height:1.36; }
+@media(max-width:480px){.home-hero{padding:1.25rem}.home-hero__aside{padding:1.1rem}#home-title{font-size:2rem}}

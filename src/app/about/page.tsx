@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
-  title: "हमारे बारे में",
+  title: "RPA से GenAI तक मेरा सफ़र",
   description:
     "PixMorphy — भारतीय छात्रों के लिए करियर, तकनीक और AI पर व्यावहारिक हिंदी मार्गदर्शन।",
   alternates: {
@@ -18,13 +18,14 @@ export default function AboutPage() {
         <SectionHeading
           as="h1"
           eyebrow="PixMorphy"
-          title="भारतीय छात्रों के लिए करियर और AI मार्गदर्शन"
-          description="PixMorphy shares practical, clearly sourced guides on careers, software, automation, and AI."
+          title="RPA से GenAI तक मेरा सफ़र"
+          description="मैं रजत गुप्ता हूँ। मैंने RPA डेवलपर के रूप में शुरुआत की और अब GenAI इंजीनियर के रूप में काम करता हूँ।"
         />
-        <div className="mt-8 grid gap-5 text-sm leading-8 text-[color:var(--text-secondary)] sm:text-base">
-          <p>PixMorphy is a Hindi-first publication for students and early-career readers exploring careers, software, automation, and AI.</p>
-          <p>We aim to explain technical choices, practical steps, limitations, and sources in plain language. Personal claims are used only when an author has supplied and approved evidence for publication.</p>
-          <p>Salary articles focus on dated, attributable public information and explain uncertainty. One person&apos;s compensation is not presented as a market average.</p>
+        <div className="mt-8 grid gap-5 text-base leading-8 text-[color:var(--text-secondary)]">
+          <p>मैंने इनवॉइस प्रोसेसिंग पर काम किया है। एक ही फ़ाइल में कई बिल हों तो पहले उन्हें अलग करना पड़ता है। उसके बाद एक ज़रूरी सवाल है कि हर रकम सही बिल और सही सप्लायर के साथ जुड़ी है या नहीं।</p>
+          <p>इसी तरह की समस्या से आप भी शुरुआत कर सकते हैं। <Link className="underline" href="/invoice-ai-project">पाँच सैंपल बिल वाले अभ्यास</Link> में आप मॉडल के जवाब को जाँचेंगे और तय करेंगे कि कौन से बिल इंसान को देखने चाहिए। यह सीखने के लिए बनाया गया उदाहरण है। इसमें किसी ग्राहक का डेटा नहीं है।</p>
+          <p>PixMorphy पर मैं अपना अनुभव, अभ्यास और सार्वजनिक स्रोतों पर आधारित वेतन की जानकारी अलग रखता हूँ। किसी एक व्यक्ति की सैलरी पूरे बाज़ार का औसत नहीं होती।</p>
+          <p lang="en">I’m Rajat Gupta, a GenAI engineer with a background in robotic process automation. I write for students and engineers changing careers. Start with the <Link className="underline" href="/blog">career guides</Link> or try the invoice project and bring your results to an interview.</p>
           <p>
             Suggestions or corrections ke liye{" "}
             <Link href="/contact" className="text-[color:var(--accent)]">

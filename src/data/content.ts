@@ -8,9 +8,9 @@ export const siteConfig = {
   name: "PixMorphy",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.pixmorphy.in",
   description:
-    "भारतीय छात्रों और शुरुआती पेशेवरों के लिए करियर, तकनीक और AI पर व्यावहारिक हिंदी मार्गदर्शन।",
+    "GenAI इंजीनियर बनने के लिए क्या सीखें? RPA से AI में आए इंजीनियर के अनुभव से समझें कि प्रोजेक्ट कैसे बनाएँ, नतीजे कैसे जाँचें और पहली नौकरी की तैयारी कैसे करें।",
   homepageTitle:
-    "भारतीय छात्रों के लिए करियर और AI मार्गदर्शन — हिंदी में",
+    "GenAI इंजीनियर कैसे बनें? रोडमैप और प्रोजेक्ट | PixMorphy",
   homepageKeywords: [
     "career guidance hindi",
     "indian students career",

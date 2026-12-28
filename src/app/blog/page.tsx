@@ -4,7 +4,7 @@ import { posts, siteConfig } from "@/data/content";
 import { getCmsPublishedPosts } from "@/lib/cms-db";
 
 export const metadata: Metadata = {
-  title: "Career and AI Guides for Students",
+  title: "GenAI Career Guides for Students in India",
   description:
     "Browse practical career guides for choosing a first role, learning applied AI, building projects, preparing job applications, and comparing salary research.",
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Practical, clearly sourced guides for students and early-career professionals.",
     url: `${siteConfig.url}/blog`,
     type: "website",
-    locale: "en_IN",
+    locale: "hi_IN",
   },
 };
 

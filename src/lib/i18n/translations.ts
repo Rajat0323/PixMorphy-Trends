@@ -4,14 +4,14 @@ export type TranslationKey = keyof typeof translations.hi;
 
 const translations = {
   hi: {
-    siteTagline: "करियर की राह · तकनीक और AI",
+    siteTagline: "GenAI करियर गाइड",
     navHome: "मुख्य पृष्ठ",
     navBlog: "ब्लॉग",
     navQuery: "प्रश्न पूछें",
     navContact: "संपर्क",
     navMenu: "मेनू",
     navSearch: "लेख खोजें",
-    navBlogsBtn: "Blogs",
+    navBlogsBtn: "सभी गाइड",
     langToggle: "English",
     langToggleAria: "Switch site language to English",
     footerDesc:
@@ -34,10 +34,9 @@ const translations = {
     shareTelegram: "टेलीग्राम",
     shareX: "एक्स",
     postUpdatedPrefix: "अद्यतन",
-    homeEyebrow: "छात्रों और शुरुआती पेशेवरों के लिए",
-    homeTitle: "करियर का अगला कदम—बिना झूठे वादों के",
-    homeP1:
-      "पहली नौकरी चुन रहे हों, AI सीखना चाहते हों या पढ़ाई के बाद फिर से शुरुआत कर रहे हों—यहाँ से अपने काम का अगला कदम खोजें।",
+    homeEyebrow: "भारतीय छात्रों और करियर बदलने वालों के लिए",
+    homeTitle: "GenAI इंजीनियर कैसे बनें?",
+    homeP1: "मैंने RPA से शुरुआत की और अब GenAI पर काम करता हूँ। यहाँ मैं अपने अनुभव से बताता हूँ कि क्या सीखें, कौन सा प्रोजेक्ट बनाएँ और इंटरव्यू में अपने फैसले कैसे समझाएँ।",
     homeP2:
       "भूमिकाओं को समझें, अभ्यास से काम दिखाएँ और आवेदन करने की तैयारी करें। गाइड में उदाहरण, उपयोगी संसाधन और उनकी सीमाएँ साफ़ बताई जाती हैं।",
     homeP3:
@@ -106,14 +105,14 @@ const translations = {
     notFoundBlog: "Browse Blog",
   },
   en: {
-    siteTagline: "Career · Technology · AI",
+    siteTagline: "GenAI career guides",
     navHome: "Home",
     navBlog: "Blog",
     navQuery: "Ask a Question",
     navContact: "Contact",
     navMenu: "Menu",
     navSearch: "Search posts",
-    navBlogsBtn: "Blogs",
+    navBlogsBtn: "All guides",
     langToggle: "हिंदी",
     langToggleAria: "Switch site language to Hindi",
     footerDesc:
@@ -136,10 +135,9 @@ const translations = {
     shareTelegram: "Telegram",
     shareX: "X",
     postUpdatedPrefix: "Updated",
-    homeEyebrow: "For students and early-career professionals",
-    homeTitle: "A clearer next step for building your career.",
-    homeP1:
-      "Choosing a first role, learning applied AI, or returning after a study gap? Start with a practical guide for your situation.",
+    homeEyebrow: "For students and career switchers in India",
+    homeTitle: "How do you become a GenAI engineer?",
+    homeP1: "I started in RPA and now work in GenAI. I share what I’ve learned about choosing skills, building projects and explaining engineering decisions in interviews.",
     homeP2:
       "Understand the work, practice with a project, and prepare to apply. Guides explain useful resources, limitations, and what you can verify for yourself.",
     homeP3:

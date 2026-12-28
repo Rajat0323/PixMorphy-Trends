@@ -36,43 +36,44 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, showSentMe
   const visiblePostsCount = latestCmsPosts.length + visibleStaticPosts.length;
 
   return (
-    <div className="space-y-16 sm:space-y-20">
+    <div className="space-y-12 sm:space-y-16">
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-hero__content max-w-3xl">
+        <div className="home-hero__content">
           <p className="home-hero__eyebrow">{tr("homeEyebrow")}</p>
-          <h1 id="home-title" className="headline-font mt-5 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-[-0.04em] sm:text-6xl">
-            {tr("homeTitle")}
-          </h1>
-          <div className="mt-6 max-w-2xl space-y-3 text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
-            <p>{tr("homeP1")}</p>
-            <p>{tr("homeP2")}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/blog" className="inline-flex min-h-12 items-center rounded-full bg-[color:var(--highlight)] px-6 py-3 text-sm font-bold text-[color:var(--text-primary)] transition hover:bg-white">
-              {tr("navBlogsBtn")} <span aria-hidden="true" className="ml-2">→</span>
-            </Link>
-            <Link href="#query" className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
-              {tr("homeAskQuery")}
-            </Link>
+          <h1 id="home-title" className="headline-font mt-5 text-4xl font-semibold leading-[1.24] tracking-tight sm:text-5xl xl:text-6xl">{tr("homeTitle")}</h1>
+          <p className="mt-5 max-w-xl text-base leading-8 text-white/85 sm:text-lg">{tr("homeP1")}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-5">
+            <Link href="#paths" className="path-button">{locale === "en" ? "Choose your path" : "अपना रास्ता चुनें"} <span aria-hidden="true">↓</span></Link>
+            <Link href="/about" className="text-sm font-semibold underline underline-offset-4">{locale === "en" ? "My move from RPA to GenAI" : "RPA से GenAI तक मेरा सफ़र"} ↗</Link>
           </div>
         </div>
-
-        <aside className="home-hero__aside max-w-md" aria-label={locale === "en" ? "What to expect" : "यहाँ क्या मिलेगा"}>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">{locale === "en" ? "A useful guide should" : "एक उपयोगी गाइड में"}</p>
-          <h2 className="mt-3 text-xl font-semibold leading-7 text-white">{locale === "en" ? "Help you decide what to do next." : "अगला कदम चुनने में मदद होनी चाहिए।"}</h2>
-          <ul className="mt-5 text-sm leading-6 text-white/80">
-            {(locale === "en"
-              ? ["Explain roles and their real work", "Show practice you can reproduce", "Be honest about limits and outcomes"]
-              : ["भूमिकाओं और उनके काम को समझाए", "दोहराने योग्य अभ्यास बताए", "सीमाएँ और नतीजे साफ़ रखे"]
-            ).map((item, index) => (
-              <li key={item} className="flex items-start gap-3">
-                <span className="step mt-1">0{index + 1}</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs leading-5 text-white/55">{locale === "en" ? "No job, salary, or timeline guarantees." : "नौकरी, वेतन या समय की गारंटी नहीं।"}</p>
+        <aside className="home-hero__aside">
+          <p className="text-xs font-bold tracking-widest text-[#d6f36a]">{locale === "en" ? "PORTFOLIO PROJECT · 01" : "पोर्टफोलियो प्रोजेक्ट · 01"}</p>
+          <h2 className="mt-4 text-2xl font-semibold leading-snug">{locale === "en" ? "Can your AI read an invoice?" : "क्या आपका AI बिल पढ़ सकता है?"}</h2>
+          <ol className="mt-3 text-sm leading-6 text-white/90">
+            {(locale === "en" ? ["Create five sample invoices in different layouts.", "Extract the invoice number, date and total as JSON.", "Check all 15 values and document one failure."] : ["अलग-अलग फ़ॉर्मैट में पाँच नकली बिल बनाएँ।", "बिल नंबर, तारीख और कुल रकम JSON में निकालें।", "सभी 15 जवाब जाँचें और एक गलती की वजह लिखें।"]).map((item,i) =>
+              <li key={item} className="flex gap-3"><span className="step">0{i+1}</span>{item}</li>)}
+          </ol>
+          <Link className="exercise-link" href="/invoice-ai-project">{locale === "en" ? "See sample data and scoring" : "उदाहरण और स्कोरिंग देखें"} →</Link>
         </aside>
+      </section>
+
+      <section id="paths" className="space-y-6">
+        <SectionHeading
+          eyebrow={locale === "en" ? "Start with your situation" : "अपनी स्थिति से शुरुआत करें"}
+          title={locale === "en" ? "Find the guide for your next step" : "अपने अगले कदम के लिए गाइड चुनें"}
+          description={locale === "en" ? "Career advice works best when it fits your starting point. Choose a path and move at a pace you can sustain." : "करियर की सलाह तभी काम आती है जब वह आपकी शुरुआत से मेल खाए। अपना रास्ता चुनें और अपनी गति से आगे बढ़ें।"}
+        />
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {careerPaths.map((path, index) => (
+            <Link key={path.href} href={path.href} className="career-path-card">
+              <span className="career-path-card__number">0{index + 1}</span>
+              <h3 className="mt-5 text-base font-bold leading-6 text-[color:var(--text-primary)]">{path.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-[color:var(--text-secondary)]">{path.detail}</p>
+              <span className="mt-5 text-sm font-bold text-[color:var(--accent)]">{locale === "en" ? "Read the guide" : "गाइड पढ़ें"} <span aria-hidden="true">→</span></span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section id="blogs" className="space-y-6">
@@ -92,24 +93,6 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, showSentMe
             </Link>
           </div>
         ) : null}
-      </section>
-
-      <section aria-labelledby="career-paths-heading" className="space-y-6">
-        <SectionHeading
-          eyebrow={locale === "en" ? "Start with your situation" : "अपनी स्थिति से शुरुआत करें"}
-          title={locale === "en" ? "Find the guide for your next step" : "अपने अगले कदम के लिए गाइड चुनें"}
-          description={locale === "en" ? "Career advice works best when it fits your starting point. Choose a path and move at a pace you can sustain." : "करियर की सलाह तभी काम आती है जब वह आपकी शुरुआत से मेल खाए। अपना रास्ता चुनें और अपनी गति से आगे बढ़ें।"}
-        />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {careerPaths.map((path, index) => (
-            <Link key={path.href} href={path.href} className="career-path-card">
-              <span className="career-path-card__number">0{index + 1}</span>
-              <h3 className="mt-5 text-base font-bold leading-6 text-[color:var(--text-primary)]">{path.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-6 text-[color:var(--text-secondary)]">{path.detail}</p>
-              <span className="mt-5 text-sm font-bold text-[color:var(--accent)]">{locale === "en" ? "Read the guide" : "गाइड पढ़ें"} <span aria-hidden="true">→</span></span>
-            </Link>
-          ))}
-        </div>
       </section>
 
       <section id="query" className="grid gap-8 rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 sm:grid-cols-[.85fr_1.15fr] sm:p-9">
