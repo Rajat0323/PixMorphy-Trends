@@ -39,6 +39,7 @@ export const aiCareerRoadmapPost: Post = {
   ],
   relatedSlugs: ["generative-ai-courses-engineering-students-roadmap-2026-hindi", "ai-engineer-salary-india-2026-real-journey", "btech-fresher-ai-career-strategy-2025-2026-hindi"],
   internalLinks: [
+    { label: "Test a RAG pipeline with five questions", href: "/blog/rag-evaluation-for-beginners" },
     { label: "Try the invoice extraction project for beginners", href: "/invoice-ai-project" },
     { label: "Explore the agentic AI engineer roadmap", href: "/blog/agentic-ai-engineer-roadmap-2026" },
     { label: "A practical generative AI learning roadmap", href: "/blog/generative-ai-courses-engineering-students-roadmap-2026-hindi" },

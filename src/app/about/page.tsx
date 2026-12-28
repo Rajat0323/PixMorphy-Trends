@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/section-heading";
 export const metadata: Metadata = {
   title: "My journey from RPA to GenAI",
   description:
-    "Rajat Gupta shares how his experience in robotic process automation shapes the GenAI projects and career advice he writes for students.",
+    "How automation experience shapes the GenAI projects and career guidance published by PixMorphy.",
   alternates: {
     canonical: "/about",
   },
@@ -19,7 +19,7 @@ export default function AboutPage() {
           as="h1"
           eyebrow="PixMorphy"
           title="My journey from RPA to GenAI"
-          description="I’m Rajat Gupta. I started as an RPA developer and now work as a GenAI engineer."
+          description="I started as an RPA developer and now work as a GenAI engineer."
         />
         <div className="mt-8 grid gap-5 text-base leading-8 text-[color:var(--text-secondary)]">
           <p>When I worked on invoice processing, a single file could contain several bills. Splitting the file was only the first step. I also had to check that each amount belonged to the right invoice and supplier.</p>

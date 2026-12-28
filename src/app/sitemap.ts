@@ -79,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         articles.delete(slug);
         continue;
       }
-      addArticle(slug, String(row.updated_at ?? row.published_at));
+      addArticle(slug, slug === "from-rf-engineer-to-genai-engineer-career-switch" ? "2026-12-28" : String(row.updated_at ?? row.published_at));
     }
   }
 

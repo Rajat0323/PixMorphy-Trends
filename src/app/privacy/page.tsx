@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         />
         <div className="mt-8 space-y-5 text-sm leading-8 text-[color:var(--text-secondary)] sm:text-base">
           <p>PixMorphy uses Google Analytics to understand site performance and how readers use our content. We review these trends in aggregate.</p>
-          <p>When you contact us, we use your information to respond to your editorial question. We do not sell personal data.</p>
+          <p>The corrections form stores your message and submission time in our private editorial inbox. It does not ask for a name or email address. Messages older than 30 days are deleted when the inbox next receives a message or is opened. We do not sell personal data.</p>
           <p>Third-party advertising providers may use cookies if we enable their services. You can manage cookies in your browser settings.</p>
           <p>For questions, visit our <Link href="/contact" className="underline">contact page</Link> or read the <Link href="/disclaimer" className="underline">disclaimer</Link>.</p>
         </div>

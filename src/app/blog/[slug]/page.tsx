@@ -152,6 +152,13 @@ export default async function BlogPage({ params }: PageProps) {
     const categories = Array.isArray(cmsPost.categories) ? cmsPost.categories.map(String) : [];
     const tags = Array.isArray(cmsPost.tags) ? cmsPost.tags.map(String) : [];
     const internalLinks = getCmsInternalLinks(cmsPost.internal_links);
+    const suggested = slug === salarySlug
+      ? [{ label: "Compare two offers beyond base pay", href: "/blog/ai-engineer-salary-india-2026-real-journey" }]
+      : [{ label: "Build a retrieval evaluation set", href: "/blog/rag-evaluation-for-beginners" }];
+    suggested.push({ label: "Browse career paths and projects", href: "/category/career" });
+    for (const link of suggested) {
+      if (link.href !== "/blog/" + slug && !internalLinks.some(item => item.href === link.href)) internalLinks.push(link);
+    }
     const cmsImageUrl = getCmsImageUrl(cmsPost.featured_image);
     const articleSchema = {
       "@context": "https://schema.org",
