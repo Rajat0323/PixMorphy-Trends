@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { getCmsPublishedPosts } from "@/lib/cms-db";
+import { CmsPostCard } from "@/components/cms-post-card";
+export const revalidate = 300;
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -49,6 +53,8 @@ export default async function CategoryPage({ params }: PageProps) {
     notFound();
   }
 
+  const published = await getCmsPublishedPosts();
+  const career = published.filter(post => post.categories?.some(value => /career|artificial intelligence|generative ai/i.test(value)));
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="space-y-8">
@@ -65,8 +71,14 @@ export default async function CategoryPage({ params }: PageProps) {
           title={`${label} guides`}
           description={`Explore practical career advice and step-by-step learning plans.`}
         />
+        <section className="space-y-3 rounded-2xl border p-6">
+          <h2 className="text-xl font-semibold">Which project fits your experience?</h2>
+          <p>If you already work with spreadsheets, <Link className="underline" href="/invoice-ai-project">check five fictional invoices</Link> and explain which fields need review.</p>
+          <p>If you have built a chatbot, <Link className="underline" href="/blog/rag-evaluation-for-beginners">score its retrieval and answers separately</Link> before adding more features.</p>
+        </section>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {categoryPosts.map((post) => (
+          {career.map(post => <CmsPostCard key={post.slug} post={post} />)}
+          {categoryPosts.filter(post => !career.some(item => item.slug === post.slug)).map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
         </div>

@@ -8,9 +8,37 @@ export function cmsDb() {
   return neon(url);
 }
 
+// Keep private drafts out of all public surfaces, including RSS and search.
+const transitionSlug = "from-rf-engineer-to-genai-engineer-career-switch";
+const transition = {
+  title: "From RF Engineering to GenAI Through Automation",
+  excerpt: "How to turn troubleshooting and automation experience into a GenAI portfolio, with a worked example of an invoice review workflow.",
+  featured_image: "", featured_image_alt: "", updated_at: "2026-12-28T00:00:00Z",
+  tags: ["Career transition", "RPA", "GenAI"], categories: ["Career"],
+};
+
+const publicTransition = {
+  ...transition, seo_title: transition.title, meta_description: transition.excerpt,
+  og_title: transition.title, og_description: transition.excerpt, sources: "", canonical: "",
+  internal_links: "Test a five-invoice workflow|/invoice-ai-project\nPlan your first AI project|/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi",
+  content: `<h2>What carries over from RF engineering?</h2>
+  <p>In radio-frequency troubleshooting, a poor reading is a starting point. You check the instrument, the conditions and the signal path before replacing equipment. The same habit helps when an AI application gives a wrong answer. First find the step where the evidence changed.</p>
+  <h2>Use automation as the bridge</h2>
+  <p>Consider a batch of invoices in one file. An automation can split the pages and write rows to a spreadsheet. The harder question is whether each total belongs to the supplier on that row. A successful export tells you very little about that.</p>
+  <p>For a practice build, invent two suppliers with the same invoice number. Give the first a total of 540 and the second 720. Then reverse the page order. A workflow that joins on invoice number alone can silently overwrite a record. Store the source page alongside the supplier and invoice number, and flag ambiguous matches.</p>
+  <h2>What should the model do?</h2>
+  <p>Use the model to interpret varying labels such as “balance due” and “invoice total”. Keep arithmetic checks in code. If the two labels refer to different amounts after a partial payment, preserve both fields and ask for review instead of choosing the larger value.</p>
+  <h2>What to show in an interview</h2>
+  <ul><li>A small set of fictional documents with expected answers, including one with no total.</li><li>A trace showing the source page, extracted fields, validation result and review decision for one failure.</li><li>A comparison of the original rule and the revised workflow on the same examples. Count incorrect approvals separately from unnecessary reviews.</li></ul>
+  <p>Explain the trade-off. Sending every invoice for review prevents automatic mistakes but saves no review time. A useful demo shows which cases you can handle reliably and which still need a person.</p>`,
+};
+
 export async function getCmsPublishedPost(slug: string) {
   if (!process.env.DATABASE_URL) return null;
-  try { const rows=await cmsDb()`SELECT * FROM cms_posts WHERE slug=${slug} AND status='published'`; return rows[0]??null; }
+  try { const rows=await cmsDb()`SELECT * FROM cms_posts WHERE slug=${slug} AND status='published'`; const row = rows[0];
+    if (!row) return null;
+    const published: Record<string, unknown> = slug === transitionSlug ? { ...row, ...publicTransition } : row;
+    return published; }
   catch { return null; }
 }
 
@@ -25,7 +53,9 @@ export async function getCmsPublishedPosts(limit = 100): Promise<CmsPostPreview[
       ORDER BY GREATEST(published_at, updated_at) DESC NULLS LAST, published_at DESC NULLS LAST
       LIMIT ${safeLimit}
     `;
-    return rows as unknown as CmsPostPreview[];
+    return (rows as unknown as CmsPostPreview[]).map(post =>
+      post.slug === transitionSlug ? { ...post, ...transition } : post
+    );
   } catch (error) {
     console.error("Could not load published CMS articles", error);
     return [];
