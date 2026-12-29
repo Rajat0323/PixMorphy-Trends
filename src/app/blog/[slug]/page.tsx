@@ -78,8 +78,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (cmsPost) {
     const savedTitle = String(cmsPost.seo_title || cmsPost.title);
     const useSalarySnippet = slug === salarySlug && savedTitle === "AI Engineer Salary 2026: USA vs India and 5 IT Roles";
-    const title = useSalarySnippet ? "AI Engineer Salary 2026: USA vs India in USD and INR" : savedTitle;
-    const description = useSalarySnippet ? "Compare US and Indian AI engineer salary ranges for 2026, convert annual USD pay to rupees and see how four other tech roles compare." : String(cmsPost.meta_description || cmsPost.excerpt || "");
+    const title = useSalarySnippet ? "AI Engineer Salary in the US and India (2026)" : savedTitle;
+    const description = useSalarySnippet ? "What is a US AI engineer salary in Indian rupees? Convert annual USD pay to monthly INR and compare 2026 US and India salary guides across five tech roles." : String(cmsPost.meta_description || cmsPost.excerpt || "");
     const image = getCmsImageUrl(cmsPost.featured_image);
     const articleUrl = cmsCanonical(slug, cmsPost.canonical);
     return {
@@ -213,6 +213,18 @@ export default async function BlogPage({ params }: PageProps) {
             </figure>
           ) : null}
           <div className="cms-article-body mt-8" dangerouslySetInnerHTML={{ __html: sanitizeCmsContent(cmsPost.content) }} />
+          {slug === "from-rf-engineer-to-genai-engineer-career-switch" && (
+            <section className="mt-8 space-y-3 rounded-xl border border-[color:var(--border)] p-5">
+              <h2 className="text-xl font-bold">Practice interview question for an automation engineer</h2>
+              <p>Two suppliers both send invoice 42. The spreadsheet contains one row, yet the extraction log shows two correct totals. Where would you look first?</p>
+              <details>
+                <summary className="cursor-pointer font-semibold underline underline-offset-4">Check your reasoning</summary>
+                <p className="mt-3">Inspect the step that writes the rows. If it uses only the invoice number as a key, the second write can replace the first. Reverse the input order. If the surviving supplier changes, you have a clue that the write order matters.</p>
+                <p className="mt-3">Try a supplier ID and invoice number together. Run both orders again and check that each supplier keeps the right total. Then send a second copy from the same supplier and flag the duplicate for review.</p>
+              </details>
+              <p>Try the <Link className="underline" href="/invoice-ai-project">five-invoice exercise</Link> and record what failed before you changed the rule.</p>
+            </section>
+          )}
           {slug === "agentic-ai-engineer-roadmap-2026" && (
             <section className="mt-8 space-y-3 rounded-xl border border-[color:var(--border)] p-5">
               <h2 className="text-xl font-bold">Agentic AI portfolio checklist</h2>
