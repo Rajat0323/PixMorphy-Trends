@@ -13,7 +13,7 @@ const transitionSlug = "from-rf-engineer-to-genai-engineer-career-switch";
 const transition = {
   title: "From RF Engineering to GenAI Through Automation",
   excerpt: "How to turn troubleshooting and automation experience into a GenAI portfolio, with a worked example of an invoice review workflow.",
-  featured_image: "", featured_image_alt: "", updated_at: "2026-12-28T00:00:00Z",
+  featured_image: "", featured_image_alt: "", updated_at: "2026-12-29T00:00:00Z",
   tags: ["Career transition", "RPA", "GenAI"], categories: ["Career"],
 };
 
@@ -35,7 +35,7 @@ const publicTransition = {
 
 // Public features added independently of the CMS editor.
 const revisions: Record<string, string> = {
-  "ai-engineer-salary-2026-usa-vs-india": "2026-12-28",
+  "ai-engineer-salary-2026-usa-vs-india": "2026-12-29",
   "agentic-ai-engineer-roadmap-2026": "2026-12-29",
 };
 
