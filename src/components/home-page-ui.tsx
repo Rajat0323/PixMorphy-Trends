@@ -12,27 +12,22 @@ import { tr } from "@/lib/i18n/translations";
 type HomePageUiProps = {
   latestPosts: Post[];
   latestCmsPosts: CmsPostPreview[];
+  publishedSlugs?: string[];
   totalPosts: number;
   canSend: boolean;
   showSentMessage: boolean;
 };
 
-export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, canSend, showSentMessage }: HomePageUiProps) {
+export function HomePageUi({ latestPosts, latestCmsPosts, publishedSlugs, totalPosts, canSend, showSentMessage }: HomePageUiProps) {
+  const published = new Set(publishedSlugs ?? [...latestPosts, ...latestCmsPosts].map(post => post.slug));
   const careerPaths = [
-        { title: "I'm choosing a first role", detail: "Compare entry-level paths and choose a practical starting point.", href: "/blog/btech-fresher-ai-career-strategy-2025-2026-hindi" },
-        { title: "I want to learn applied AI", detail: "Build foundations, then make and evaluate a small project.", href: "/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi" },
-        { title: "I'm returning after a study gap", detail: "Explain the gap honestly and show current, relevant skills.", href: "/blog/sarkari-naukri-chhod-it-job-kaise-paye-2026-hindi" },
-        { title: "I'm comparing pay and roles", detail: "Read salary research carefully and compare complete offers.", href: "/blog/ai-engineer-salary-india-2026-real-journey" },
-      ];
-
-  const switchGuide = latestCmsPosts.find(post => post.slug === "from-rf-engineer-to-genai-engineer-career-switch");
-  if (switchGuide) {
-    careerPaths[2] = {
-      title: "I’m switching to GenAI",
-      detail: "Follow an RF engineer’s transition and identify skills you can reuse.",
-      href: `/blog/${switchGuide.slug}`,
-    };
-  }
+    { title: "First AI job after BTech", detail: "Choose a role and plan what to show in your first technical interview.", href: "/blog/btech-fresher-ai-career-strategy-2025-2026-hindi" },
+    { title: "AI career roadmap for beginners", detail: "Work from Python basics toward a small project you can test and explain.", href: "/blog/ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi" },
+    { title: "From exam preparation to IT", detail: "Explain a study gap and show what you can do today.", href: "/blog/sarkari-naukri-chhod-it-job-kaise-paye-2026-hindi" },
+    { title: "From RF engineering to GenAI", detail: "Use troubleshooting skills to catch an invoice mix-up in an automation workflow.", href: "/blog/from-rf-engineer-to-genai-engineer-career-switch" },
+    { title: "Agentic AI engineer roadmap", detail: "Test an agent against simple rules and decide when a human should review its work.", href: "/blog/agentic-ai-engineer-roadmap-2026" },
+    { title: "AI engineer salaries in the US and India", detail: "Convert annual pay to rupees and compare the salary ranges for five tech roles.", href: "/blog/ai-engineer-salary-2026-usa-vs-india" },
+  ].filter(path => published.has(path.href.slice("/blog/".length)));
 
   const visibleStaticPosts = latestPosts.slice(0, Math.max(0, 6 - latestCmsPosts.length));
   const visiblePostsCount = latestCmsPosts.length + visibleStaticPosts.length;
@@ -64,9 +59,9 @@ export function HomePageUi({ latestPosts, latestCmsPosts, totalPosts, canSend, s
         <SectionHeading
           eyebrow={"Start with your situation"}
           title={"Find the guide for your next step"}
-          description={"Career advice works best when it fits your starting point. Choose a path and move at a pace you can sustain."}
+          description={"Start with a role, a career change or a project you want to build."}
         />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {careerPaths.map((path, index) => (
             <Link key={path.href} href={path.href} className="career-path-card">
               <span className="career-path-card__number">0{index + 1}</span>
