@@ -52,6 +52,7 @@ export default async function Home({ searchParams }: PageProps) {
       />
 
       <HomePageUi
+        publishedSlugs={[...posts, ...cmsPosts].map(post => post.slug)}
         latestPosts={latestPosts}
         latestCmsPosts={cmsPosts.slice(0, 3)}
         totalPosts={posts.length + cmsPosts.length}
