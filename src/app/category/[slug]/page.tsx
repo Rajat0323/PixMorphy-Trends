@@ -39,7 +39,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: `Explore career guides, AI learning plans and practical projects for students and early-career engineers.`,
       url: `${siteConfig.url}/category/${slug}`,
       type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.name,
+      images: [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }],
     },
+    twitter: { card: "summary", title: `${label} guides | PixMorphy`, description: "Explore career guides, AI learning plans and practical projects for students and early-career engineers.", images: [`${siteConfig.url}/icon?size=512`] },
   };
 }
 

@@ -93,13 +93,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         url: articleUrl,
         publishedTime: String(cmsPost.published_at ?? cmsPost.created_at ?? ""),
         modifiedTime: String(cmsPost.updated_at ?? cmsPost.published_at ?? cmsPost.created_at ?? ""),
-        images: image ? [{ url: image, alt: String(cmsPost.featured_image_alt ?? "") }] : undefined,
+        locale: "en_IN",
+        siteName: siteConfig.name,
+        images: image ? [{ url: image, alt: String(cmsPost.featured_image_alt ?? "") }] : [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: image ? "summary_large_image" : "summary",
         title: String(cmsPost.og_title || title),
         description: String(cmsPost.og_description || description),
-        images: image ? [image] : undefined,
+        images: [image ?? `${siteConfig.url}/icon?size=512`],
       },
     };
   }
@@ -259,6 +261,15 @@ export default async function BlogPage({ params }: PageProps) {
             </section>
           ) : null}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "PixMorphy", item: siteConfig.url },
+              { "@type": "ListItem", position: 2, name: "Blog", item: getAbsoluteUrl("/blog") },
+              { "@type": "ListItem", position: 3, name: String(cmsPost.title), item: articleUrl },
+            ],
+          }) }} />
         </article>
       </main>
     );

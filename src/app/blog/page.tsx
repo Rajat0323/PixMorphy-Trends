@@ -16,7 +16,10 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/blog`,
     type: "website",
     locale: "en_IN",
+    siteName: siteConfig.name,
+    images: [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }],
   },
+  twitter: { card: "summary", title: "GenAI Career Guides for Students in India | PixMorphy", description: "Practical, clearly sourced guides for students and early-career professionals.", images: [`${siteConfig.url}/icon?size=512`] },
 };
 
 type PageProps = {
