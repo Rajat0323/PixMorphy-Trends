@@ -72,3 +72,18 @@ export function sanitizeCmsContent(value: unknown) {
   return normalized;
 }
 
+
+/** Refresh only the known legacy roadmap passages; preserve historical source years. */
+export function reviseAgenticRoadmap(html: string) {
+  const refreshed = html
+    .replace(/<h2>How to Become an Agentic AI Engineer in India in 2026: Skills, Roadmap, Projects (?:&amp;|&) Salary<\/h2>/i, "")
+    .replace("opportunities in India in 2026.", "opportunities in India in 2027.")
+    .replace("2. Why Is Agentic AI Becoming Important in 2026?", "2. Why Learn Agentic AI in 2027?")
+    .replace("7. Agentic AI Engineer Salary in India in 2026", "7. Researching Agentic AI Engineer Salaries in India")
+    .replace("<h3>RAG allows an AI application to retrieve relevant information from external documents or databases before generating an answer.</h3>", "<h3>4.3 Retrieval-Augmented Generation (RAG)</h3><p>RAG allows an AI application to retrieve relevant information from external documents or databases before generating an answer.</p>")
+    .replace("These figures are for GenAI Developers, not a dedicated Agentic AI Engineer salary survey.", "These are historical 2026 figures for GenAI Developers, not a dedicated 2027 Agentic AI Engineer salary survey. Check current local job descriptions and dated salary sources before using them.");
+  return /<h3\b[^>]*>\s*Project 3:/i.test(refreshed) ? refreshed : refreshed.replace(
+    "<p><strong>Problem:</strong> Researching a technical topic manually takes time.</p>",
+    "<h3>Project 3: AI Research Assistant</h3><p><strong>Problem:</strong> Researching a technical topic manually takes time.</p>",
+  );
+}
