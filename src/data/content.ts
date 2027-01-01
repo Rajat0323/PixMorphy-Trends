@@ -1,4 +1,5 @@
 import { careerPosts } from "./career-posts";
+import { aiEngineerInterviewPost } from "./ai-engineer-interview-post";
 import type { Category, NavItem, Post } from "./types";
 
 export type { Category, Faq, Post } from "./types";
@@ -39,6 +40,7 @@ export const siteConfig = {
 };
 
 export const posts: Post[] = [
+  aiEngineerInterviewPost,
   {
     "slug": "ai-ticket-classification-project",
     "title": "AI Ticket Classification Project With a Human Review Queue",
@@ -191,6 +193,12 @@ export const featuredPosts = [...posts]
   .slice(0, 3);
 
 export const authors = {
+  Rajat: {
+    role: "AI/ML Engineer",
+    bio: "Rajat shares practical lessons from five years of professional experience across automation, Python software development and AI/ML, including his transition into AI engineering and around 30 interviews.",
+    jobTitle: "AI/ML Engineer",
+    knowsAbout: ["Python", "Automation", "RAG", "Agentic AI", "AI Engineering"],
+  },
   "PixMorphy Editorial Team": {
     role: "PixMorphy Editorial Team",
     bio: "PixMorphy publishes practical guides on careers, software, automation, and AI. Articles are reviewed for accuracy, privacy, and clear sourcing.",
