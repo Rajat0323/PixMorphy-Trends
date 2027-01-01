@@ -302,10 +302,10 @@ export default async function BlogPage({ params }: PageProps) {
     keywords: post.keywords.join(", "),
     isAccessibleForFree: true,
     author: {
-      "@type": "Organization",
+      "@type": post.author === "Rajat" ? "Person" : "Organization",
       name: post.author,
       description: authorProfile?.bio,
-      url: siteConfig.url,
+      ...(post.author === "Rajat" ? { jobTitle: authorProfile?.jobTitle } : { url: siteConfig.url }),
     },
     publisher: {
       "@type": "Organization",
