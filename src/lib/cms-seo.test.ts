@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { reviseAgenticRoadmap } from "./cms-content";
 import { evaluateSeo } from "./cms-seo";
 import { checkCmsPublicationPrivacy } from "./cms-privacy";
 
@@ -27,5 +28,17 @@ describe("CMS publication privacy review",()=>{
   });
   it("does not flag ordinary technical prose",()=>{
     assert.deepEqual(checkCmsPublicationPrivacy({title:"A practical RAG guide",content:"Use embeddings and evaluate retrieval quality."}),[]);
+  });
+});
+
+describe("2027 roadmap revision", () => {
+  it("removes the duplicate heading, restores project 3 and preserves dated evidence", () => {
+    const input = '<h2>How to Become an Agentic AI Engineer in India in 2026: Skills, Roadmap, Projects &amp; Salary</h2><p>opportunities in India in 2026.</p><p>September 2026 report</p><p><strong>Problem:</strong> Researching a technical topic manually takes time.</p>';
+    const result = reviseAgenticRoadmap(input);
+    assert.ok(!result.includes("How to Become"));
+    assert.ok(result.includes("opportunities in India in 2027."));
+    assert.ok(result.includes("September 2026 report"));
+    assert.ok(result.includes("<h3>Project 3: AI Research Assistant</h3>"));
+    assert.equal(reviseAgenticRoadmap(result), result);
   });
 });
