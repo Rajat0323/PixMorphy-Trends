@@ -28,7 +28,7 @@ import { getCategoryLabel } from "@/data/bhakti";
 import { getBlogCoverUrl, getBlogSocialCoverUrl } from "@/lib/blog-cover";
 import { cmsCanonical, getAbsoluteImageUrl, getAbsoluteUrl } from "@/lib/seo";
 import { getCmsPublishedPost } from "@/lib/cms-db";
-import { sanitizeCmsContent } from "@/lib/cms-content";
+import { sanitizeCmsContent, reviseAgenticRoadmap } from "@/lib/cms-content";
 import { CmsFeaturedImage } from "@/components/cms-featured-image";
 import { getCmsImageUrl } from "@/lib/cms-image";
 
@@ -93,13 +93,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         url: articleUrl,
         publishedTime: String(cmsPost.published_at ?? cmsPost.created_at ?? ""),
         modifiedTime: String(cmsPost.updated_at ?? cmsPost.published_at ?? cmsPost.created_at ?? ""),
-        images: image ? [{ url: image, alt: String(cmsPost.featured_image_alt ?? "") }] : undefined,
+        locale: "en_IN",
+        siteName: siteConfig.name,
+        images: image ? [{ url: image, alt: String(cmsPost.featured_image_alt ?? "") }] : [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: image ? "summary_large_image" : "summary",
         title: String(cmsPost.og_title || title),
         description: String(cmsPost.og_description || description),
-        images: image ? [image] : undefined,
+        images: [image ?? `${siteConfig.url}/icon?size=512`],
       },
     };
   }
@@ -212,7 +214,7 @@ export default async function BlogPage({ params }: PageProps) {
               <CmsFeaturedImage src={String(cmsPost.featured_image)} alt={String(cmsPost.featured_image_alt ?? "")} title={String(cmsPost.title)} />
             </figure>
           ) : null}
-          <div className="cms-article-body mt-8" dangerouslySetInnerHTML={{ __html: sanitizeCmsContent(cmsPost.content) }} />
+          <div className="cms-article-body mt-8" dangerouslySetInnerHTML={{ __html: slug === "agentic-ai-engineer-roadmap-2026" ? reviseAgenticRoadmap(sanitizeCmsContent(cmsPost.content)) : sanitizeCmsContent(cmsPost.content) }} />
           {slug === "from-rf-engineer-to-genai-engineer-career-switch" && (
             <section className="mt-8 space-y-3 rounded-xl border border-[color:var(--border)] p-5">
               <h2 className="text-xl font-bold">Practice interview question for an automation engineer</h2>
@@ -237,6 +239,12 @@ export default async function BlogPage({ params }: PageProps) {
                 <li>Run both versions on the same examples. Report correct decisions out of ten, unnecessary tool calls, latency and cost. Describe one failure you could reproduce.</li>
               </ol>
               <p>Save the checklist with your project notes using Print and then Save as PDF.</p>
+              <h3 className="text-lg font-semibold">2027 learning checkpoints</h3>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>Before choosing a framework, compare five recent job descriptions for the same role in your target city and list the repeated requirements.</li>
+                <li>For each tool-calling project, test timeouts, invalid arguments, unauthorized access and duplicate requests; keep a record of expected and observed outcomes.</li>
+                <li>Pin model and library versions in your project README. Measure the same test set after upgrading rather than assuming newer components are more reliable.</li>
+              </ul>
             </section>
           )}
           {internalLinks.length ? (
@@ -259,6 +267,15 @@ export default async function BlogPage({ params }: PageProps) {
             </section>
           ) : null}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "PixMorphy", item: siteConfig.url },
+              { "@type": "ListItem", position: 2, name: "Blog", item: getAbsoluteUrl("/blog") },
+              { "@type": "ListItem", position: 3, name: String(cmsPost.title), item: articleUrl },
+            ],
+          }) }} />
         </article>
       </main>
     );

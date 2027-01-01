@@ -18,7 +18,10 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     type: "website",
     locale: "en_IN",
+    siteName: siteConfig.name,
+    images: [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }],
   },
+  twitter: { card: "summary", title: siteConfig.homepageTitle, description: siteConfig.description, images: [`${siteConfig.url}/icon?size=512`] },
 };
 
 const latestPosts = [...posts]

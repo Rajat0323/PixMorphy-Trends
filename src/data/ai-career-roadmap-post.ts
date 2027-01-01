@@ -2,11 +2,11 @@ import type { Post } from "./types";
 
 export const aiCareerRoadmapPost: Post = {
   slug: "ai-career-kaise-shuru-kare-beginners-roadmap-2026-hindi",
-  title: "AI Career Roadmap for Beginners: Skills and First Project",
+  title: "AI Career Roadmap for Beginners",
   excerpt: "Choose an AI role, build a small retrieval app and test its answers. Learn what to include in your portfolio for entry-level AI jobs.",
   category: "Career",
   publishedAt: "2026-07-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2027-01-01",
   readTime: "8 min read",
   author: "PixMorphy Editorial Team",
   layoutVariant: "roadmap",

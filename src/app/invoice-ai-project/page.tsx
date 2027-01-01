@@ -7,7 +7,8 @@ const description = "Build an invoice extractor with five fictional bills. Test 
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/invoice-ai-project" },
-  openGraph: { title, description, url: siteConfig.url + "/invoice-ai-project", type: "article", locale: "en_IN" },
+  openGraph: { title, description, url: siteConfig.url + "/invoice-ai-project", type: "article", locale: "en_IN", siteName: siteConfig.name, images: [{ url: `${siteConfig.url}/icon?size=512`, width: 512, height: 512, alt: "PixMorphy logo" }], },
+  twitter: { card: "summary", title, description, images: [`${siteConfig.url}/icon?size=512`] },
 };
 
 const samples = [

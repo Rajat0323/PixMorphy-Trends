@@ -13,7 +13,7 @@ const transitionSlug = "from-rf-engineer-to-genai-engineer-career-switch";
 const transition = {
   title: "From RF Engineering to GenAI Through Automation",
   excerpt: "How to turn troubleshooting and automation experience into a GenAI portfolio, with a worked example of an invoice review workflow.",
-  featured_image: "", featured_image_alt: "", updated_at: "2026-12-29T00:00:00Z",
+  featured_image: "https://www.pixmorphy.in/images/blog/ai-career-roadmap-2026-cover.png", featured_image_alt: "AI career roadmap connecting skills, projects and evaluation", updated_at: "2027-01-01T00:00:00Z",
   tags: ["Career transition", "RPA", "GenAI"], categories: ["Career"],
 };
 
@@ -33,10 +33,21 @@ const publicTransition = {
   <p>Explain the trade-off. Sending every invoice for review prevents automatic mistakes but saves no review time. A useful demo shows which cases you can handle reliably and which still need a person.</p>`,
 };
 
+const roadmapSlug = "agentic-ai-engineer-roadmap-2026";
+const roadmapOldTitle = "How to Become an Agentic AI Engineer in India in 2026: Skills, Roadmap, Projects & Salary";
+const roadmapRevision = {
+  title: "Agentic AI Engineer Roadmap 2027: India",
+  excerpt: "A six-month Agentic AI learning plan for India: Python, LLMs, RAG, LangGraph, five portfolio projects and how to research current salary data.",
+};
+const roadmapPublicRevision = {
+  ...roadmapRevision, seo_title: roadmapRevision.title, meta_description: roadmapRevision.excerpt,
+  og_title: roadmapRevision.title, og_description: roadmapRevision.excerpt,
+};
+
 // Public features added independently of the CMS editor.
 const revisions: Record<string, string> = {
   "ai-engineer-salary-2026-usa-vs-india": "2026-12-29",
-  "agentic-ai-engineer-roadmap-2026": "2026-12-29",
+  "agentic-ai-engineer-roadmap-2026": "2027-01-01",
 };
 
 export function publicModified(slug: string, timestamp: unknown) {
@@ -53,7 +64,7 @@ export async function getCmsPublishedPost(slug: string) {
   if (!process.env.DATABASE_URL) return null;
   try { const rows=await cmsDb()`SELECT * FROM cms_posts WHERE slug=${slug} AND status='published'`; const row = rows[0];
     if (!row) return null;
-    const published: Record<string, unknown> = slug === transitionSlug ? { ...row, ...publicTransition } : row;
+    const published: Record<string, unknown> = slug === transitionSlug ? { ...row, ...publicTransition } : slug === roadmapSlug && row.title === roadmapOldTitle ? { ...row, ...roadmapPublicRevision } : { ...row };
     published.updated_at = publicModified(slug, row.updated_at ?? row.published_at);
     return published; }
   catch { return null; }
@@ -71,7 +82,7 @@ export async function getCmsPublishedPosts(limit = 100): Promise<CmsPostPreview[
       LIMIT ${safeLimit}
     `;
     return (rows as unknown as CmsPostPreview[]).map(post =>
-      post.slug === transitionSlug ? { ...post, ...transition } : { ...post, updated_at: publicModified(post.slug, post.updated_at ?? post.published_at) }
+      post.slug === transitionSlug ? { ...post, ...transition } : { ...post, ...(post.slug === roadmapSlug && post.title === roadmapOldTitle ? roadmapRevision : {}), updated_at: publicModified(post.slug, post.updated_at ?? post.published_at) }
     );
   } catch (error) {
     console.error("Could not load published CMS articles", error);

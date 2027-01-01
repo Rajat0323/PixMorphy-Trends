@@ -331,16 +331,10 @@ export function BlogPostSections({ post }: { post: Post }) {
               </div>
               <SectionBody section={section} skipBullets={isChecklist} />
               {section.bullets ? (
-                <ol className="mt-5 space-y-3">
-                  {section.bullets.map((bullet, bulletIndex) => (
-                    <li
-                      key={bullet}
-                      className="flex gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
-                        {bulletIndex + 1}
-                      </span>
-                      <span>{bullet}</span>
+                <ol className="mt-5 list-decimal space-y-3 pl-7">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet} className="rounded-2xl border border-blue-100 bg-white px-4 py-3">
+                      {bullet}
                     </li>
                   ))}
                 </ol>
