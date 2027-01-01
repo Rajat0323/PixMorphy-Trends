@@ -50,11 +50,11 @@ export const careerPosts: Post[] = [
   },
   {
     slug: "sarkari-naukri-chhod-it-job-kaise-paye-2026-hindi",
-    title: "How to Get an IT Job After Government Exam Preparation",
+    title: "Get an IT Job After Government Exam Prep",
     excerpt: "Use a four-week plan to choose an entry-level IT role, explain an exam preparation gap on your resume and build a project for interviews.",
     category: "Career",
     publishedAt: "2026-07-12",
-    updatedAt: "2026-12-29",
+    updatedAt: "2027-01-01",
     readTime: "8 min read",
     author: "PixMorphy Editorial Team",
     layoutVariant: "playbook",
